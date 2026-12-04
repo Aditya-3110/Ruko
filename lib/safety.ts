@@ -141,20 +141,29 @@ export function filterCheckResponse(
   return response;
 }
 
+const ROUTINE_BILL_EXCLUSION =
+  /\b(?:electricity|water|gas|phone|mobile|wifi|broadband|dth|bijli)\s+bill\b|बिजली\s*(?:का\s*)?बिल/i;
+
 const LOST_MONEY_PATTERNS: RegExp[] = [
   // English completed actions (paid, sent, transferred, lost, shared)
   /\b(?:i|we)\s+(?:have\s+)?(?:already\s+)?(?:paid|sent|transferred|lost|gave|shared)\b.{0,35}\b(?:money|amount|cash|rs\.?|rupees|inr|otp|pin|cvv|password|courier|\d{2,})\b/i,
-  /\b(?:i|we)\s+(?:have\s+)?(?:already\s+)?paid\s+(?:a|the|to|for)?\s*[a-z0-9]/i,
+  /\b(?:i|we)\s+(?:have\s+)?(?:already\s+)?paid\s+(?:a|the|to|for)?\s*(?:fake\s+)?(?:courier|\d[\d,]*)/i,
   /\bmoney\s+(?:is\s+|was\s+)?(?:gone|deducted|debited|lost|stolen)\b/i,
   /\bi\s+got\s+scammed\b/i,
-  // Hinglish completed actions
-  /\b(?:maine|humne|main|mera|meri)?\s*(?:paise|paisa|otp|pin|amount)\s+(?:bhej\s+diye|bhej\s+diya|transfer\s+kar\s+diye|transfer\s+kar\s+diya|de\s+diye|de\s+diya|bata\s+diye|bata\s+diya|share\s+kar\s+diya|kat\s+gaye|kat\s+gaya|chale\s+gaye|chala\s+gaya|loot\s+gaye)\b/i,
-  // Hindi Devanagari completed actions (no \b)
-  /(?:मैंने|हमने)?\s*(?:पैसे|रुपये|ओटीपी|OTP|पिन|PIN)\s*(?:भेज\s*दिए|भेज\s*दिया|ट्रांसफर\s*कर\s*दिए|ट्रांसफर\s*कर\s*दिया|दे\s*दिए|दे\s*दिया|बता\s*दिए|बता\s*दिया|कट\s*गए|कट\s*गया|चले\s*गए|चला\s*गया)/,
+  // Hinglish completed actions (allows recipient/number before verb)
+  /\b(?:maine|humne|main)?\s*(?:[a-z]+\s+){0,3}?(?:paise|paisa|otp|pin|amount|payment|\d[\d,]*)\s+(?:bhej\s+diye|bhej\s+diya|transfer\s+kar\s+diye|transfer\s+kar\s+diya|de\s+diye|de\s+diya|kar\s+diye|kar\s+diya|bata\s+diye|bata\s+diya|share\s+kar\s+diya|kat\s+gaye|kat\s+gaya|chale\s+gaye|chala\s+gaya|loot\s+gaye)\b/i,
+  // Hindi Devanagari completed actions (no \b; allows recipient/number before verb)
+  /(?:मैंने|हमने)?\s*(?:\S+\s+){0,4}?(?:पैसे|रुपये|रकम|पेमेंट|ओटीपी|OTP|पिन|PIN|\d[\d,]*)\s*(?:भेज\s*दिए|भेज\s*दिया|ट्रांसफर\s*कर\s*दिए|ट्रांसफर\s*कर\s*दिया|दे\s*दिए|दे\s*दिया|कर\s*दिए|कर\s*दिया|बता\s*दिए|बता\s*दिया|कट\s*गए|कट\s*गया|चले\s*गए|चला\s*गया)/,
   /मेरे\s*साथ\s*फ्रॉड\s*हो\s*गया/,
 ];
 
 export function matchesLostMoneyEmergency(text: string): boolean {
   if (!text) return false;
+  if (
+    ROUTINE_BILL_EXCLUSION.test(text) &&
+    !/\b(otp|pin|cvv|scam|fraud)\b/i.test(text)
+  ) {
+    return false;
+  }
   return LOST_MONEY_PATTERNS.some((pattern) => pattern.test(text));
 }

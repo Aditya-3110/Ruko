@@ -54,17 +54,33 @@ test("filterCheckResponse preserves scam and emergency verdicts when replacing u
 
 test("lost-money detection matches completed payments/OTP sharing across languages", () => {
   assert.equal(matchesLostMoneyEmergency("I paid a fake courier"), true);
+  assert.equal(
+    matchesLostMoneyEmergency("I paid the courier 10 minutes ago"),
+    true
+  );
   assert.equal(matchesLostMoneyEmergency("I paid 5000"), true);
   assert.equal(matchesLostMoneyEmergency("I shared my OTP"), true);
   assert.equal(matchesLostMoneyEmergency("maine paise transfer kar diye"), true);
+  assert.equal(matchesLostMoneyEmergency("maine 5000 bhej diye"), true);
   assert.equal(matchesLostMoneyEmergency("मैंने पैसे भेज दिए"), true);
+  assert.equal(matchesLostMoneyEmergency("मैंने उसे 5000 भेज दिए"), true);
+  assert.equal(
+    matchesLostMoneyEmergency("मैंने कूरियर वाले को पेमेंट कर दिया"),
+    true
+  );
   assert.equal(matchesLostMoneyEmergency("मैंने ओटीपी बता दिया"), true);
 });
 
-test("lost-money detection does not match questions or pending scammer requests", () => {
+test("lost-money detection does not match questions, routine bills, or pending requests", () => {
   assert.equal(matchesLostMoneyEmergency("Should I pay?"), false);
   assert.equal(
     matchesLostMoneyEmergency("They are asking me to send money"),
+    false
+  );
+  assert.equal(
+    matchesLostMoneyEmergency(
+      "I paid my electricity bill and now got this message"
+    ),
     false
   );
 });
