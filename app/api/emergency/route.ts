@@ -9,8 +9,8 @@ import type {
 
 const GEMINI_PRIMARY_MODEL = "gemini-3.5-flash";
 const GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
-const PRIMARY_TIMEOUT_MS = 5000;
-const FALLBACK_TIMEOUT_MS = 4000;
+const PRIMARY_TIMEOUT_MS = 8500;
+const FALLBACK_TIMEOUT_MS = 5000;
 
 function getGeminiUrl(model: string): string {
   return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
