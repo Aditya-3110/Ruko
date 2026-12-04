@@ -430,14 +430,14 @@ export default function EmergencyPage() {
   const currentQuestion = QUESTIONS[questionIndex];
 
   return (
-    <main className="flex flex-1 flex-col justify-between">
-      {/* Sticky Minimal Top Bar */}
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F7F8FA] px-4 py-3">
+    <main className="flex flex-1 flex-col justify-between bg-[#F3F4F6]">
+      {/* Sticky Native-Style Top Bar */}
+      <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-slate-200/70 bg-white/85 px-4 py-3 backdrop-blur-md">
         <Link
           href="/"
           onClick={() => cleanupAudio()}
           aria-label="Back to home"
-          className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 text-[16px] font-semibold text-[#0F172A] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+          className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[rgba(15,23,42,0.08)] bg-white px-3.5 text-[16px] font-semibold text-[#0F172A] shadow-xs transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
         >
           <svg
             width="20"
@@ -458,7 +458,7 @@ export default function EmergencyPage() {
         <div
           role="group"
           aria-label="Choose language"
-          className="inline-flex flex-wrap rounded-full border border-[#E2E8F0] bg-white p-1"
+          className="inline-flex flex-wrap rounded-full border border-[rgba(15,23,42,0.08)] bg-[#F3F4F6] p-1"
         >
           {LANGUAGE_LABELS.map((item) => {
             const active = language === item.id;
@@ -467,9 +467,9 @@ export default function EmergencyPage() {
                 key={item.id}
                 type="button"
                 onClick={() => handleLanguageChange(item.id)}
-                className={`min-h-[38px] rounded-full px-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
+                className={`min-h-[38px] rounded-full px-3 text-[14px] font-semibold transition-all duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
                   active
-                    ? "bg-[#1D4ED8] text-white"
+                    ? "bg-[#1D4ED8] text-white shadow-xs"
                     : "bg-transparent text-[#475569] hover:text-[#0F172A]"
                 }`}
               >
@@ -486,10 +486,25 @@ export default function EmergencyPage() {
           {/* Urgent 1930 Guidance Card */}
           <div
             onClick={handleUrgentCardFirstTap}
-            className="cursor-pointer rounded-2xl border-2 border-[#FECACA] border-l-4 border-l-[#B91C1C] bg-[#FEF2F2] p-5"
+            className="animate-fade-slide-up cursor-pointer rounded-3xl border border-[#FECACA] border-l-4 border-l-[#B91C1C] bg-[#FEF2F2] p-5 shadow-[0_2px_8px_rgba(185,28,28,0.06),0_12px_28px_rgba(185,28,28,0.08)]"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FECACA] bg-white px-3.5 py-1 text-[13px] font-bold tracking-wide text-[#B91C1C]">
-              URGENT · CALL 1930
+            <div className="flex items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#FECACA] bg-white px-3.5 py-1 text-[13px] font-bold tracking-wide text-[#B91C1C]">
+                URGENT · CALL 1930
+              </div>
+
+              {isSpeaking && (
+                <div
+                  aria-label="Speaking aloud"
+                  className="flex h-5 items-center gap-1"
+                >
+                  <span className="animate-wave-bar-1 h-4 w-1 rounded-full bg-[#B91C1C]" />
+                  <span className="animate-wave-bar-2 h-4 w-1 rounded-full bg-[#B91C1C]" />
+                  <span className="animate-wave-bar-3 h-4 w-1 rounded-full bg-[#B91C1C]" />
+                  <span className="animate-wave-bar-4 h-4 w-1 rounded-full bg-[#B91C1C]" />
+                  <span className="animate-wave-bar-5 h-4 w-1 rounded-full bg-[#B91C1C]" />
+                </div>
+              )}
             </div>
 
             <p className="mt-4 text-[22px] font-bold leading-snug text-[#0F172A]">
@@ -509,7 +524,7 @@ export default function EmergencyPage() {
           {/* Giant 1930 Call Button */}
           <a
             href="tel:1930"
-            className="flex min-h-[84px] w-full flex-col items-center justify-center rounded-2xl bg-[#B91C1C] px-5 py-4 text-center text-white transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
+            className="animate-fade-slide-up flex min-h-[84px] w-full flex-col items-center justify-center rounded-3xl bg-[#B91C1C] px-5 py-4 text-center text-white shadow-[0_4px_14px_rgba(185,28,28,0.28)] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
           >
             <span className="flex items-center gap-2.5 text-[23px] font-bold leading-snug">
               <svg
@@ -540,7 +555,7 @@ export default function EmergencyPage() {
           <button
             type="button"
             onClick={handleStartHelp}
-            className="flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[#CBD5E1] bg-white px-5 py-3 text-center text-[18px] font-bold text-[#0F172A] transition-transform active:scale-[0.98]"
+            className="animate-fade-slide-up flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[rgba(15,23,42,0.1)] bg-white px-5 py-3 text-center text-[18px] font-bold text-[#0F172A] shadow-xs transition-all duration-150 active:scale-[0.97]"
           >
             <svg
               width="22"
@@ -571,7 +586,7 @@ export default function EmergencyPage() {
           <button
             type="button"
             onClick={handleStartQuestions}
-            className="flex min-h-[68px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] px-5 py-4 text-center text-[20px] font-bold text-white transition-transform active:scale-[0.98]"
+            className="animate-fade-slide-up flex min-h-[68px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] px-5 py-4 text-center text-[20px] font-bold text-white shadow-[0_2px_8px_rgba(15,23,42,0.15)] transition-all duration-150 active:scale-[0.97]"
           >
             <span>
               {language === "mr"
@@ -600,7 +615,7 @@ export default function EmergencyPage() {
       {phase === "questions" && (
         <section className="flex flex-1 flex-col justify-between gap-4 px-5 py-5">
           {/* Calm Safety Reminder */}
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FFFBEB] px-4 py-3">
+          <div className="flex items-start gap-2.5 rounded-2xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FFFBEB] px-4 py-3 shadow-xs">
             <svg
               width="20"
               height="20"
@@ -621,8 +636,11 @@ export default function EmergencyPage() {
             </p>
           </div>
 
-          {/* Single Question Card */}
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
+          {/* Single Question Card (keyed by questionIndex for fadeSlideUp) */}
+          <div
+            key={questionIndex}
+            className="animate-fade-slide-up rounded-3xl border border-[rgba(15,23,42,0.07)] bg-white p-5 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]"
+          >
             <div className="flex items-center justify-between gap-2">
               <span className="rounded-full bg-[#EFF6FF] px-3 py-1 text-[14px] font-bold text-[#1D4ED8]">
                 {language === "mr"
@@ -637,7 +655,7 @@ export default function EmergencyPage() {
                   unlockSpeechSynthesis();
                   speakOut(currentQuestion.prompt[language], language);
                 }}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F7F8FA] px-3 text-[15px] font-semibold text-[#0F172A] active:scale-[0.98]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[rgba(15,23,42,0.08)] bg-[#F3F4F6] px-3 text-[15px] font-semibold text-[#0F172A] transition-all duration-150 active:scale-[0.97]"
               >
                 <svg
                   width="18"
@@ -665,7 +683,7 @@ export default function EmergencyPage() {
 
             <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
               <div
-                className="h-full bg-[#1D4ED8] transition-all"
+                className="h-full rounded-full bg-[#1D4ED8] transition-all duration-300"
                 style={{
                   width: `${((questionIndex + 1) / QUESTIONS.length) * 100}%`,
                 }}
@@ -688,7 +706,7 @@ export default function EmergencyPage() {
                     setIsListening(false);
                     saveAnswerAndAdvance(option);
                   }}
-                  className="min-h-[54px] rounded-xl border border-[#CBD5E1] bg-[#F7F8FA] px-3 py-2 text-[17px] font-semibold text-[#0F172A] transition-colors hover:bg-[#E2E8F0] active:scale-[0.98]"
+                  className="min-h-[54px] rounded-2xl border border-[rgba(15,23,42,0.08)] bg-[#F3F4F6] px-3 py-2 text-[17px] font-semibold text-[#0F172A] transition-all duration-150 hover:bg-[#E2E8F0] active:scale-[0.97]"
                 >
                   {option}
                 </button>
@@ -697,8 +715,14 @@ export default function EmergencyPage() {
           </div>
 
           {/* Circular Tactile Mic Button */}
-          <div className="flex flex-col items-center gap-3 py-1">
+          <div className="flex flex-col items-center gap-3 rounded-3xl border border-[rgba(15,23,42,0.07)] bg-white p-5 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]">
             <div className="relative flex items-center justify-center">
+              {!isListening && (
+                <span
+                  aria-hidden="true"
+                  className="animate-mic-breathe pointer-events-none absolute h-[126px] w-[126px] rounded-full bg-[#15803D]"
+                />
+              )}
               {isListening && (
                 <>
                   <span
@@ -719,7 +743,7 @@ export default function EmergencyPage() {
                 aria-label={
                   isListening ? "Tap to Stop" : "Tap to Answer by Voice"
                 }
-                className={`relative z-10 flex h-[112px] w-[112px] items-center justify-center rounded-full border-4 transition-transform duration-150 active:scale-[0.96] ${
+                className={`relative z-10 flex h-[112px] w-[112px] items-center justify-center rounded-full border-4 shadow-md transition-all duration-150 active:scale-[0.97] ${
                   isListening
                     ? "border-[#991B1B] bg-[#B91C1C] text-white"
                     : "border-[#166534] bg-[#15803D] text-white"
@@ -755,6 +779,39 @@ export default function EmergencyPage() {
               </button>
             </div>
 
+            {(isListening || isSpeaking) && (
+              <div
+                aria-hidden="true"
+                className="flex h-6 items-center justify-center gap-1.5"
+              >
+                <span
+                  className={`animate-wave-bar-1 h-5 w-1.5 rounded-full ${
+                    isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                  }`}
+                />
+                <span
+                  className={`animate-wave-bar-2 h-5 w-1.5 rounded-full ${
+                    isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                  }`}
+                />
+                <span
+                  className={`animate-wave-bar-3 h-5 w-1.5 rounded-full ${
+                    isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                  }`}
+                />
+                <span
+                  className={`animate-wave-bar-4 h-5 w-1.5 rounded-full ${
+                    isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                  }`}
+                />
+                <span
+                  className={`animate-wave-bar-5 h-5 w-1.5 rounded-full ${
+                    isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                  }`}
+                />
+              </div>
+            )}
+
             <p className="text-center text-[18px] font-bold text-[#0F172A]">
               {isListening
                 ? language === "mr"
@@ -770,7 +827,7 @@ export default function EmergencyPage() {
             </p>
 
             {liveTranscript && (
-              <div className="w-full rounded-xl border border-[#E2E8F0] bg-white p-3.5">
+              <div className="w-full rounded-2xl border border-[rgba(15,23,42,0.07)] bg-[#F3F4F6] p-3.5">
                 <p className="text-[14px] font-semibold text-[#475569]">
                   {language === "mr"
                     ? "तुम्ही म्हणालात:"
@@ -787,7 +844,7 @@ export default function EmergencyPage() {
             {micError && (
               <div
                 role="alert"
-                className="w-full rounded-xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FFFBEB] p-3.5 text-[16px] font-semibold text-[#0F172A]"
+                className="w-full rounded-2xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FFFBEB] p-3.5 text-[16px] font-semibold text-[#0F172A]"
               >
                 {micError}
               </div>
@@ -819,13 +876,13 @@ export default function EmergencyPage() {
                 onChange={(e) => setTextInput(e.target.value)}
                 placeholder={currentQuestion.placeholder[language]}
                 aria-label={currentQuestion.prompt[language]}
-                className="min-h-[52px] w-full rounded-xl border border-[#CBD5E1] bg-white px-4 text-[17px] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
+                className="min-h-[52px] w-full rounded-2xl border border-[#CBD5E1] bg-white px-4 text-[17px] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
               />
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={handlePreviousQuestion}
-                  className="min-h-[52px] rounded-xl border border-[#CBD5E1] bg-white px-3 text-[16px] font-semibold text-[#0F172A] active:scale-[0.98]"
+                  className="min-h-[52px] rounded-2xl border border-[#CBD5E1] bg-white px-3 text-[16px] font-semibold text-[#0F172A] transition-all duration-150 active:scale-[0.97]"
                 >
                   {language === "mr"
                     ? "मागे"
@@ -845,7 +902,7 @@ export default function EmergencyPage() {
                         : "Not sure"
                     );
                   }}
-                  className="min-h-[52px] rounded-xl border border-[#CBD5E1] bg-[#F7F8FA] px-3 text-[16px] font-semibold text-[#475569] active:scale-[0.98]"
+                  className="min-h-[52px] rounded-2xl border border-[#CBD5E1] bg-[#F3F4F6] px-3 text-[16px] font-semibold text-[#475569] transition-all duration-150 active:scale-[0.97]"
                 >
                   {language === "mr"
                     ? "माहित नाही"
@@ -855,7 +912,7 @@ export default function EmergencyPage() {
                 </button>
                 <button
                   type="submit"
-                  className="min-h-[52px] rounded-xl bg-[#1D4ED8] px-3 text-[16px] font-bold text-white active:scale-[0.98]"
+                  className="min-h-[52px] rounded-2xl bg-[#1D4ED8] px-3 text-[16px] font-bold text-white transition-all duration-150 active:scale-[0.97]"
                 >
                   {questionIndex + 1 === QUESTIONS.length
                     ? language === "mr"
@@ -878,8 +935,14 @@ export default function EmergencyPage() {
       {/* PHASE 3A: LOADING SUMMARY */}
       {phase === "loading" && (
         <section className="flex flex-1 flex-col items-center justify-center px-5 py-6">
-          <div className="w-full rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center">
-            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#E2E8F0] border-t-[#1D4ED8]" />
+          <div className="animate-fade-slide-up w-full rounded-3xl border border-[rgba(15,23,42,0.07)] bg-white p-8 text-center shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]">
+            <div className="mx-auto mb-5 flex h-9 items-center justify-center gap-1.5">
+              <span className="animate-wave-bar-1 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="animate-wave-bar-2 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="animate-wave-bar-3 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="animate-wave-bar-4 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="animate-wave-bar-5 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+            </div>
             <p className="text-[22px] font-bold text-[#0F172A]">
               {language === "mr"
                 ? "तुमच्या तक्रारीचा सारांश तयार होत आहे..."
@@ -896,6 +959,9 @@ export default function EmergencyPage() {
                 ? "कृपया कुछ सेकंड रुकें"
                 : "Please wait a few seconds"}
             </p>
+            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+              <div className="animate-shimmer-bar h-full w-1/2 rounded-full bg-[#1D4ED8]" />
+            </div>
           </div>
         </section>
       )}
@@ -903,12 +969,27 @@ export default function EmergencyPage() {
       {/* PHASE 3B: FINAL SUMMARY */}
       {phase === "summary" && summary && (
         <section className="flex flex-1 flex-col gap-5 px-5 py-6">
-          <div className="rounded-2xl border border-[#E2E8F0] border-l-4 border-l-[#B91C1C] bg-white p-5">
-            <div className="inline-flex items-center rounded-full border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-1 text-[14px] font-bold text-[#B91C1C]">
-              {summary.summaryTitle}
+          <div className="animate-fade-slide-up rounded-3xl border border-[rgba(15,23,42,0.07)] border-l-4 border-l-[#B91C1C] bg-white p-5 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]">
+            <div className="flex items-center justify-between gap-2">
+              <div className="inline-flex items-center rounded-full border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-1 text-[13px] font-bold text-[#B91C1C]">
+                {summary.summaryTitle}
+              </div>
+
+              {isSpeaking && (
+                <div
+                  aria-label="Speaking aloud"
+                  className="flex h-5 items-center gap-1"
+                >
+                  <span className="animate-wave-bar-1 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                  <span className="animate-wave-bar-2 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                  <span className="animate-wave-bar-3 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                  <span className="animate-wave-bar-4 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                  <span className="animate-wave-bar-5 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                </div>
+              )}
             </div>
 
-            <div className="mt-4 whitespace-pre-line rounded-xl border border-[#E2E8F0] bg-[#F7F8FA] p-4 text-[18px] font-semibold leading-relaxed text-[#0F172A]">
+            <div className="mt-4 whitespace-pre-line rounded-2xl border border-[rgba(15,23,42,0.06)] bg-[#F3F4F6] p-4 text-[18px] font-semibold leading-relaxed text-[#0F172A]">
               {summary.factsSummary}
             </div>
 
@@ -926,7 +1007,7 @@ export default function EmergencyPage() {
                 {summary.nextSteps.map((step, idx) => (
                   <li
                     key={idx}
-                    className="rounded-xl border border-[#E2E8F0] bg-[#F7F8FA] p-3.5 text-[17px] font-medium leading-snug text-[#0F172A]"
+                    className="rounded-2xl border border-[rgba(15,23,42,0.06)] bg-[#F3F4F6] p-3.5 text-[17px] font-medium leading-snug text-[#0F172A]"
                   >
                     {idx + 1}. {step}
                   </li>
@@ -934,7 +1015,7 @@ export default function EmergencyPage() {
               </ul>
             </div>
 
-            <div className="mt-4 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-3.5 text-[16px] font-semibold text-[#0F172A]">
+            <div className="mt-4 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-3.5 text-[16px] font-semibold text-[#0F172A]">
               {SAFETY_REMINDER[language]}
             </div>
           </div>
@@ -947,7 +1028,7 @@ export default function EmergencyPage() {
                 unlockSpeechSynthesis();
                 speakOut(summary.spokenSummary, language);
               }}
-              className="flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-xl border border-[#CBD5E1] bg-white px-5 py-3 text-center text-[18px] font-bold text-[#0F172A] transition-transform active:scale-[0.98]"
+              className="flex min-h-[60px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[rgba(15,23,42,0.12)] bg-white px-5 py-3 text-center text-[18px] font-bold text-[#0F172A] shadow-xs transition-all duration-150 active:scale-[0.97]"
             >
               <svg
                 width="22"
@@ -979,7 +1060,7 @@ export default function EmergencyPage() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#15803D] px-5 py-3 text-center text-[19px] font-bold text-white transition-transform active:scale-[0.98]"
+              className="flex min-h-[64px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[#15803D] px-5 py-3 text-center text-[19px] font-bold text-white shadow-sm transition-all duration-150 active:scale-[0.97]"
             >
               <span>
                 {language === "mr"
@@ -990,7 +1071,7 @@ export default function EmergencyPage() {
 
             <a
               href="tel:1930"
-              className="flex min-h-[68px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#B91C1C] px-5 py-3 text-center text-[21px] font-bold text-white transition-transform active:scale-[0.98]"
+              className="flex min-h-[68px] w-full items-center justify-center gap-2.5 rounded-2xl bg-[#B91C1C] px-5 py-3 text-center text-[21px] font-bold text-white shadow-[0_4px_14px_rgba(185,28,28,0.28)] transition-all duration-150 active:scale-[0.97]"
             >
               <svg
                 width="22"
@@ -1013,7 +1094,7 @@ export default function EmergencyPage() {
             href="https://cybercrime.gov.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[54px] w-full items-center justify-center rounded-xl border border-[#CBD5E1] bg-white px-4 text-center text-[17px] font-semibold text-[#1D4ED8]"
+            className="flex min-h-[54px] w-full items-center justify-center rounded-2xl border border-[rgba(15,23,42,0.1)] bg-white px-4 text-center text-[17px] font-semibold text-[#1D4ED8] transition-all duration-150 active:scale-[0.97]"
           >
             Open cybercrime.gov.in
           </a>
@@ -1029,7 +1110,7 @@ export default function EmergencyPage() {
                 setPhase("questions");
                 speakOut(QUESTIONS[0].prompt[language], language);
               }}
-              className="min-h-[52px] rounded-xl border border-[#CBD5E1] bg-white px-3 text-[16px] font-semibold text-[#0F172A]"
+              className="min-h-[52px] rounded-2xl border border-[rgba(15,23,42,0.1)] bg-white px-3 text-[16px] font-semibold text-[#0F172A] transition-all duration-150 active:scale-[0.97]"
             >
               {language === "mr"
                 ? "माहिती बदला"
@@ -1040,7 +1121,7 @@ export default function EmergencyPage() {
             <button
               type="button"
               onClick={handleStartOver}
-              className="min-h-[52px] rounded-xl bg-[#0F172A] px-3 text-[16px] font-semibold text-white"
+              className="min-h-[52px] rounded-2xl bg-[#0F172A] px-3 text-[16px] font-semibold text-white transition-all duration-150 active:scale-[0.97]"
             >
               {language === "mr"
                 ? "पुन्हा सुरू करा"
@@ -1054,10 +1135,10 @@ export default function EmergencyPage() {
 
       {/* Persistent Compact Footer Helpline */}
       {phase !== "urgent" && (
-        <footer className="border-t border-[#E2E8F0] bg-[#F7F8FA] px-4 py-3">
+        <footer className="border-t border-slate-200/70 bg-white/85 px-4 py-3 backdrop-blur-md">
           <a
             href="tel:1930"
-            className="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 text-[16px] font-bold text-[#B91C1C]"
+            className="flex min-h-[48px] w-full items-center justify-center rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-4 text-[16px] font-bold text-[#B91C1C] transition-all duration-150 active:scale-[0.97]"
           >
             Helpline 1930 · cybercrime.gov.in
           </a>

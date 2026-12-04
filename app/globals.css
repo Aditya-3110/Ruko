@@ -3,7 +3,7 @@
 @layer base {
   html,
   body {
-    background-color: #f7f8fa;
+    background-color: #f3f4f6;
     color: #0f172a;
     font-size: 20px;
     line-height: 1.5;
@@ -16,7 +16,40 @@
   }
 }
 
-@keyframes mic-ripple {
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes waveBar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes micBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.08;
+  }
+}
+
+@keyframes micRipple {
   0% {
     transform: scale(1);
     opacity: 0.45;
@@ -27,10 +60,47 @@
   }
 }
 
+@keyframes shimmerBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mic-breathe {
+  animation: micBreathe 2.6s ease-in-out infinite;
+}
+
 .animate-mic-ripple {
-  animation: mic-ripple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: micRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .animate-mic-ripple-delayed {
-  animation: mic-ripple 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite;
+  animation: micRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite;
+}
+
+.animate-wave-bar-1 {
+  animation: waveBar 0.9s ease-in-out 0s infinite;
+}
+.animate-wave-bar-2 {
+  animation: waveBar 0.9s ease-in-out 0.14s infinite;
+}
+.animate-wave-bar-3 {
+  animation: waveBar 0.9s ease-in-out 0.28s infinite;
+}
+.animate-wave-bar-4 {
+  animation: waveBar 0.9s ease-in-out 0.42s infinite;
+}
+.animate-wave-bar-5 {
+  animation: waveBar 0.9s ease-in-out 0.56s infinite;
+}
+
+.animate-shimmer-bar {
+  animation: shimmerBar 1.4s ease-in-out infinite;
 }

@@ -453,9 +453,9 @@ export default function CheckPage() {
   const verdictStyle = result ? VERDICT_STYLES[result.verdict] : null;
 
   return (
-    <main className="flex flex-1 flex-col justify-between">
-      {/* Sticky Minimal Top Bar */}
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F7F8FA] px-4 py-3">
+    <main className="flex flex-1 flex-col justify-between bg-[#F3F4F6]">
+      {/* Sticky Native-Style Top Bar */}
+      <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-slate-200/70 bg-white/85 px-4 py-3 backdrop-blur-md">
         <Link
           href="/"
           onClick={() => {
@@ -464,7 +464,7 @@ export default function CheckPage() {
             recognitionRef.current?.abort();
           }}
           aria-label="Back to home"
-          className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 text-[16px] font-semibold text-[#0F172A] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+          className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[rgba(15,23,42,0.08)] bg-white px-3.5 text-[16px] font-semibold text-[#0F172A] shadow-xs transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
         >
           <svg
             width="20"
@@ -485,7 +485,7 @@ export default function CheckPage() {
         <div
           role="group"
           aria-label="Choose language"
-          className="inline-flex flex-wrap rounded-full border border-[#E2E8F0] bg-white p-1"
+          className="inline-flex flex-wrap rounded-full border border-[rgba(15,23,42,0.08)] bg-[#F3F4F6] p-1"
         >
           {LANGUAGE_LABELS.map((item) => {
             const active = language === item.id;
@@ -498,9 +498,9 @@ export default function CheckPage() {
                   setLanguage(item.id);
                   setStoredLanguage(item.id);
                 }}
-                className={`min-h-[38px] rounded-full px-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
+                className={`min-h-[38px] rounded-full px-3 text-[14px] font-semibold transition-all duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
                   active
-                    ? "bg-[#1D4ED8] text-white"
+                    ? "bg-[#1D4ED8] text-white shadow-xs"
                     : "bg-transparent text-[#475569] hover:text-[#0F172A]"
                 }`}
               >
@@ -512,12 +512,12 @@ export default function CheckPage() {
       </header>
 
       {/* Center Stage */}
-      <section className="flex flex-1 flex-col justify-center gap-6 px-5 py-6">
+      <section className="flex flex-1 flex-col justify-center gap-5 px-5 py-6">
         {/* Error Card */}
         {errorMsg && (
           <div
             role="alert"
-            className="rounded-2xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FFFBEB] p-5"
+            className="animate-fade-slide-up rounded-3xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FFFBEB] p-5 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]"
           >
             <p className="text-[19px] font-semibold text-[#0F172A]">
               {errorMsg}
@@ -525,47 +525,71 @@ export default function CheckPage() {
             <button
               type="button"
               onClick={handleRetry}
-              className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-xl border border-[#B45309] bg-white px-5 text-[18px] font-bold text-[#B45309] transition-transform active:scale-[0.98]"
+              className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-2xl border border-[#B45309] bg-white px-5 text-[18px] font-bold text-[#B45309] transition-all duration-150 active:scale-[0.97]"
             >
               Retry / फिर से कोशिश करें
             </button>
           </div>
         )}
 
-        {/* Loading State */}
+        {/* Animated Shimmer Loading State */}
         {isLoading && (
-          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center">
-            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#E2E8F0] border-t-[#1D4ED8]" />
+          <div className="animate-fade-slide-up rounded-3xl border border-[rgba(15,23,42,0.07)] bg-white p-7 text-center shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]">
+            <div className="mx-auto mb-5 flex h-9 items-center justify-center gap-1.5">
+              <span className="animate-wave-bar-1 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="animate-wave-bar-2 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="animate-wave-bar-3 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="animate-wave-bar-4 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+              <span className="animate-wave-bar-5 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+            </div>
             <p className="text-[22px] font-bold text-[#0F172A]">
-              Checking... जाँच हो रही है
+              Checking message...
             </p>
-            <p className="mt-1 text-[17px] text-[#475569]">
-              Please wait a moment / कृपया एक पल रुकें
+            <p className="mt-1 text-[18px] font-medium text-[#475569]">
+              जाँच हो रही है... कृपया एक पल रुकें
             </p>
+            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+              <div className="animate-shimmer-bar h-full w-1/2 rounded-full bg-[#1D4ED8]" />
+            </div>
           </div>
         )}
 
         {/* Verdict / Emergency Card */}
         {result && verdictStyle && !isLoading && (
           <div
-            className={`rounded-2xl ${verdictStyle.cardBorder} ${verdictStyle.accentBorder} ${verdictStyle.cardBg} p-5`}
+            className={`animate-fade-slide-up rounded-3xl ${verdictStyle.cardBorder} ${verdictStyle.accentBorder} ${verdictStyle.cardBg} p-5 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]`}
           >
-            <div
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[14px] font-bold tracking-wide ${verdictStyle.badgeBorder} ${verdictStyle.badgeBg} ${verdictStyle.badgeText}`}
-            >
-              <span>
-                {language === "hi"
-                  ? verdictStyle.titleHi
-                  : verdictStyle.titleEn}
-              </span>
+            <div className="flex items-center justify-between gap-2">
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[13px] font-bold tracking-wide ${verdictStyle.badgeBorder} ${verdictStyle.badgeBg} ${verdictStyle.badgeText}`}
+              >
+                <span>
+                  {language === "hi"
+                    ? verdictStyle.titleHi
+                    : verdictStyle.titleEn}
+                </span>
+              </div>
+
+              {isSpeaking && (
+                <div
+                  aria-label="Speaking aloud"
+                  className="flex h-5 items-center gap-1"
+                >
+                  <span className="animate-wave-bar-1 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                  <span className="animate-wave-bar-2 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                  <span className="animate-wave-bar-3 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                  <span className="animate-wave-bar-4 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                  <span className="animate-wave-bar-5 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                </div>
+              )}
             </div>
 
             <p className="mt-4 text-[22px] font-bold leading-snug text-[#0F172A]">
               {result.reason}
             </p>
 
-            <div className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F7F8FA] p-4">
-              <p className="text-[14px] font-semibold uppercase tracking-wide text-[#475569]">
+            <div className="mt-4 rounded-2xl border border-[rgba(15,23,42,0.06)] bg-[#F3F4F6] p-4">
+              <p className="text-[13px] font-bold uppercase tracking-wide text-[#475569]">
                 Next Step / अगला कदम
               </p>
               <p className="mt-1 text-[19px] font-semibold text-[#0F172A]">
@@ -574,8 +598,8 @@ export default function CheckPage() {
             </div>
 
             {result.followUpQuestion && (
-              <div className="mt-4 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4">
-                <p className="text-[14px] font-bold uppercase tracking-wide text-[#1D4ED8]">
+              <div className="mt-4 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-4">
+                <p className="text-[13px] font-bold uppercase tracking-wide text-[#1D4ED8]">
                   Question ({followUpCount}/2)
                 </p>
                 <p className="mt-1 text-[20px] font-bold text-[#0F172A]">
@@ -592,7 +616,7 @@ export default function CheckPage() {
               <div className="mt-5 flex flex-col gap-3">
                 <a
                   href="tel:1930"
-                  className="flex min-h-[68px] w-full items-center justify-center gap-3 rounded-xl bg-[#B91C1C] px-5 text-center text-[21px] font-bold text-white transition-transform active:scale-[0.98]"
+                  className="flex min-h-[68px] w-full items-center justify-center gap-3 rounded-2xl bg-[#B91C1C] px-5 text-center text-[21px] font-bold text-white shadow-sm transition-all duration-150 active:scale-[0.97]"
                 >
                   <svg
                     width="24"
@@ -611,7 +635,7 @@ export default function CheckPage() {
                 </a>
                 <Link
                   href="/emergency"
-                  className="flex min-h-[60px] w-full items-center justify-center rounded-xl border-2 border-[#B91C1C] bg-white px-5 text-center text-[19px] font-bold text-[#B91C1C] transition-transform active:scale-[0.98]"
+                  className="flex min-h-[60px] w-full items-center justify-center rounded-2xl border-2 border-[#B91C1C] bg-white px-5 text-center text-[19px] font-bold text-[#B91C1C] transition-all duration-150 active:scale-[0.97]"
                 >
                   Open Emergency Guide
                 </Link>
@@ -629,7 +653,7 @@ export default function CheckPage() {
                     : result.spokenReply;
                   playSpokenReply(text, language);
                 }}
-                className="flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-xl border border-[#CBD5E1] bg-white px-5 text-[18px] font-bold text-[#0F172A] transition-transform active:scale-[0.98]"
+                className="flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[rgba(15,23,42,0.12)] bg-white px-5 text-[18px] font-bold text-[#0F172A] transition-all duration-150 active:scale-[0.97]"
               >
                 <svg
                   width="22"
@@ -656,7 +680,7 @@ export default function CheckPage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="flex min-h-[58px] w-full items-center justify-center rounded-xl bg-[#0F172A] px-5 text-[18px] font-bold text-white transition-transform active:scale-[0.98]"
+                className="flex min-h-[58px] w-full items-center justify-center rounded-2xl bg-[#0F172A] px-5 text-[18px] font-bold text-white transition-all duration-150 active:scale-[0.97]"
               >
                 Check Another / नया जाँचें
               </button>
@@ -664,21 +688,27 @@ export default function CheckPage() {
           </div>
         )}
 
-        {/* Voice Mic & Screenshot Controls */}
+        {/* Elevated White Voice Stage Card */}
         {(!result || result.followUpQuestion !== null) && !isLoading && (
-          <div className="flex flex-col items-center gap-6 py-2">
+          <div className="animate-fade-slide-up flex flex-col items-center gap-5 rounded-3xl border border-[rgba(15,23,42,0.07)] bg-white p-6 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]">
             {/* Circular Tactile Mic Button */}
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center pt-2">
               <div className="relative flex items-center justify-center">
+                {!isListening && (
+                  <span
+                    aria-hidden="true"
+                    className="animate-mic-breathe pointer-events-none absolute h-[142px] w-[142px] rounded-full bg-[#15803D]"
+                  />
+                )}
                 {isListening && (
                   <>
                     <span
                       aria-hidden="true"
-                      className="animate-mic-ripple pointer-events-none absolute h-[120px] w-[120px] rounded-full border-2 border-[#B91C1C]"
+                      className="animate-mic-ripple pointer-events-none absolute h-[124px] w-[124px] rounded-full border-2 border-[#B91C1C]"
                     />
                     <span
                       aria-hidden="true"
-                      className="animate-mic-ripple-delayed pointer-events-none absolute h-[120px] w-[120px] rounded-full border-2 border-[#B91C1C]"
+                      className="animate-mic-ripple-delayed pointer-events-none absolute h-[124px] w-[124px] rounded-full border-2 border-[#B91C1C]"
                     />
                   </>
                 )}
@@ -688,11 +718,9 @@ export default function CheckPage() {
                   onClick={handleMicToggle}
                   aria-pressed={isListening}
                   aria-label={
-                    isListening
-                      ? "Tap to Stop listening"
-                      : "Tap to Speak"
+                    isListening ? "Tap to Stop listening" : "Tap to Speak"
                   }
-                  className={`relative z-10 flex h-[120px] w-[120px] items-center justify-center rounded-full border-4 transition-transform duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] ${
+                  className={`relative z-10 flex h-[124px] w-[124px] items-center justify-center rounded-full border-4 shadow-md transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] ${
                     isListening
                       ? "border-[#991B1B] bg-[#B91C1C] text-white"
                       : "border-[#166534] bg-[#15803D] text-white"
@@ -728,6 +756,40 @@ export default function CheckPage() {
                 </button>
               </div>
 
+              {/* 5-bar Live Audio Equalizer Waveform */}
+              {(isListening || isSpeaking) && (
+                <div
+                  aria-hidden="true"
+                  className="mt-4 flex h-7 items-center justify-center gap-1.5"
+                >
+                  <span
+                    className={`animate-wave-bar-1 h-6 w-1.5 rounded-full ${
+                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                    }`}
+                  />
+                  <span
+                    className={`animate-wave-bar-2 h-6 w-1.5 rounded-full ${
+                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                    }`}
+                  />
+                  <span
+                    className={`animate-wave-bar-3 h-6 w-1.5 rounded-full ${
+                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                    }`}
+                  />
+                  <span
+                    className={`animate-wave-bar-4 h-6 w-1.5 rounded-full ${
+                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                    }`}
+                  />
+                  <span
+                    className={`animate-wave-bar-5 h-6 w-1.5 rounded-full ${
+                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                    }`}
+                  />
+                </div>
+              )}
+
               <div className="mt-4 text-center">
                 <p className="text-[21px] font-bold text-[#0F172A]">
                   {isListening
@@ -747,8 +809,8 @@ export default function CheckPage() {
             </div>
 
             {transcript && (
-              <div className="w-full rounded-2xl border border-[#E2E8F0] bg-white p-4">
-                <p className="text-[14px] font-semibold uppercase tracking-wide text-[#475569]">
+              <div className="w-full rounded-2xl border border-[rgba(15,23,42,0.07)] bg-[#F3F4F6] p-4">
+                <p className="text-[13px] font-bold uppercase tracking-wide text-[#475569]">
                   You said / आपने कहा
                 </p>
                 <p className="mt-1 text-[19px] font-medium text-[#0F172A]">
@@ -772,7 +834,7 @@ export default function CheckPage() {
                 unlockSpeechSynthesis();
                 fileInputRef.current?.click();
               }}
-              className="flex min-h-[64px] w-full items-center justify-center gap-3 rounded-2xl border border-[#CBD5E1] bg-white px-5 text-center text-[19px] font-semibold text-[#0F172A] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+              className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border border-[rgba(15,23,42,0.12)] bg-[#F3F4F6] px-5 text-center text-[18px] font-semibold text-[#0F172A] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
             >
               <svg
                 width="22"
@@ -800,7 +862,7 @@ export default function CheckPage() {
         className={`border-t px-4 py-3 ${
           !micSupported || errorMsg
             ? "border-[#1D4ED8] bg-[#EFF6FF]"
-            : "border-[#E2E8F0] bg-[#F7F8FA]"
+            : "border-slate-200/70 bg-white/85 backdrop-blur-md"
         }`}
       >
         {(!micSupported || errorMsg) && (
@@ -824,13 +886,13 @@ export default function CheckPage() {
             onChange={(e) => setTextInput(e.target.value)}
             placeholder="Or type message here / यहाँ लिखें..."
             aria-label="Type message or link to check"
-            className="min-h-[48px] flex-1 rounded-xl border border-[#CBD5E1] bg-white px-4 text-[17px] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
+            className="min-h-[48px] flex-1 rounded-2xl border border-[#CBD5E1] bg-white px-4 text-[17px] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
           />
           <button
             type="submit"
             disabled={isLoading || (!textInput.trim() && !imagePreview)}
             aria-label="Send message"
-            className="flex h-[48px] min-w-[48px] items-center justify-center rounded-xl bg-[#1D4ED8] px-4 text-[16px] font-semibold text-white transition-transform active:scale-[0.98] disabled:bg-[#CBD5E1] disabled:text-[#64748B]"
+            className="flex h-[48px] min-w-[64px] items-center justify-center rounded-2xl bg-[#1D4ED8] px-4 text-[16px] font-semibold text-white transition-all duration-150 active:scale-[0.97] disabled:bg-[#CBD5E1] disabled:text-[#64748B]"
           >
             Send
           </button>
