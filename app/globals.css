@@ -3,7 +3,7 @@
 @layer base {
   html,
   body {
-    background-color: #fff8ec;
+    background-color: #fff9f0;
     color: #14231f;
     font-size: 20px;
     line-height: 1.45;
@@ -20,11 +20,11 @@
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -42,10 +42,10 @@
   0%,
   100% {
     transform: scale(1);
-    opacity: 0.28;
+    opacity: 0.3;
   }
   50% {
-    transform: scale(1.1);
+    transform: scale(1.12);
     opacity: 0.08;
   }
 }
@@ -71,7 +71,23 @@
 }
 
 .animate-fade-slide-up {
-  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stagger-1 {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.animate-stagger-2 {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.11s both;
+}
+
+.animate-stagger-3 {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.17s both;
+}
+
+.animate-stagger-4 {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.23s both;
 }
 
 .animate-mic-breathe {

@@ -431,16 +431,22 @@ export default function EmergencyPage() {
   const currentQuestion = QUESTIONS[questionIndex];
 
   return (
-    <main className="flex flex-1 flex-col justify-between overflow-x-hidden bg-[#FFF8EC]">
-      {/* Teal Header */}
-      <header className="sticky top-0 z-10 rounded-b-[24px] bg-[#0F5C5A] px-3 py-3 text-[#FFF8EC] shadow-sm">
+    <main className="flex flex-1 flex-col justify-between overflow-x-hidden bg-[#FFF9F0]">
+      {/* Cinematic Deep-Teal Header */}
+      <header
+        className="sticky top-0 z-10 rounded-b-[24px] px-3 py-3 text-[#FFF9F0] shadow-[0_6px_20px_rgba(9,30,29,0.2)] ring-1 ring-white/10"
+        style={{
+          background:
+            "radial-gradient(120% 120% at 50% 0%, #135E5B 0%, #091E1D 100%)",
+        }}
+      >
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Link
               href="/"
               onClick={() => cleanupAudio()}
               aria-label={language === "hi" ? "वापस" : "Back"}
-              className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-white/15 px-2.5 text-[15px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97]"
+              className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-white/15 px-2.5 text-[15px] font-bold text-[#FFF9F0] ring-1 ring-white/15 transition-all duration-150 active:scale-[0.97]"
             >
               <svg
                 width="18"
@@ -463,13 +469,13 @@ export default function EmergencyPage() {
                   : "Back"}
               </span>
             </Link>
-            <Logo className="h-8 w-8 shrink-0 rounded-lg border border-[#FFF7E8]/25" />
+            <Logo className="h-8 w-8 shrink-0 rounded-lg ring-1 ring-[#FFF7E8]/30" />
           </div>
 
           <div
             role="group"
             aria-label="Choose language"
-            className="inline-flex shrink-0 rounded-full bg-[#14231F]/25 p-1"
+            className="inline-flex shrink-0 rounded-full bg-black/30 p-0.5 ring-1 ring-white/15"
           >
             {LANGUAGE_LABELS.map((item) => {
               const active = language === item.id;
@@ -478,10 +484,10 @@ export default function EmergencyPage() {
                   key={item.id}
                   type="button"
                   onClick={() => handleLanguageChange(item.id)}
-                  className={`min-h-[34px] rounded-full px-2.5 text-[13px] font-bold transition-all duration-150 ${
+                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-bold transition-all duration-150 ${
                     active
                       ? "bg-[#F2A93B] text-[#14231F]"
-                      : "text-[#FFF8EC]/90 hover:text-white"
+                      : "text-[#FFF9F0]/85 hover:text-white"
                   }`}
                 >
                   {item.label}

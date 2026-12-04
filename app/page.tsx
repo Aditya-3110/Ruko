@@ -100,15 +100,21 @@ export default function HomePage() {
   const copy = HOME_COPY[language];
 
   return (
-    <main className="flex min-h-dvh flex-col justify-between overflow-x-hidden bg-[#FFF8EC]">
-      {/* Teal Curved Header */}
-      <header className="rounded-b-[24px] bg-[#0F5C5A] px-3.5 pt-3.5 pb-4 text-[#FFF8EC] shadow-sm">
+    <main className="flex min-h-dvh flex-col justify-between overflow-x-hidden bg-[#FFF9F0]">
+      {/* Cinematic Deep-Teal Header Stage */}
+      <header
+        className="animate-fade-slide-up rounded-b-[28px] px-3.5 pt-3.5 pb-4 text-[#FFF9F0] shadow-[0_8px_24px_rgba(9,30,29,0.22)] ring-1 ring-white/10"
+        style={{
+          background:
+            "radial-gradient(120% 120% at 50% 0%, #135E5B 0%, #091E1D 100%)",
+        }}
+      >
         <div className="flex items-center justify-between gap-2">
           <div className="flex shrink-0 items-center gap-2">
-            <div className="shrink-0 rounded-2xl border border-[#FFF7E8]/25 p-0.5">
+            <div className="shrink-0 rounded-2xl ring-1 ring-[#FFF7E8]/30">
               <Logo className="h-9 w-9" />
             </div>
-            <h1 className="shrink-0 text-[26px] font-extrabold leading-none tracking-tight text-[#FFF8EC]">
+            <h1 className="shrink-0 text-[26px] font-extrabold leading-none tracking-tight text-[#FFF9F0]">
               {copy.brand}
             </h1>
           </div>
@@ -116,7 +122,7 @@ export default function HomePage() {
           <div
             role="group"
             aria-label="Choose language"
-            className="inline-flex shrink-0 rounded-full bg-[#14231F]/25 p-0.5"
+            className="inline-flex shrink-0 rounded-full bg-black/30 p-0.5 ring-1 ring-white/15"
           >
             {LANGUAGE_LABELS.map((item) => {
               const active = language === item.id;
@@ -125,10 +131,10 @@ export default function HomePage() {
                   key={item.id}
                   type="button"
                   onClick={() => handleLanguageSelect(item.id)}
-                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-bold transition-all duration-150 ${
+                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-bold transition-all duration-200 ${
                     active
-                      ? "bg-[#F2A93B] text-[#14231F]"
-                      : "text-[#FFF8EC]/90 hover:text-white"
+                      ? "bg-[#F2A93B] text-[#14231F] shadow-xs"
+                      : "text-[#FFF9F0]/85 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -138,7 +144,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <p className="mt-2 text-[16px] font-medium leading-snug text-[#FFF8EC]/90">
+        <p className="mt-2 text-[16px] font-medium leading-snug text-[#FFF9F0]/85">
           {copy.tagline}
         </p>
       </header>
@@ -148,41 +154,52 @@ export default function HomePage() {
         aria-label="Main actions"
         className="flex flex-1 flex-col justify-center gap-3 px-4 py-3"
       >
-        {/* Big Teal Hero Card with Large Marigold Round Mic */}
+        {/* Cinematic Deep-Teal Hero Card with Marigold Mic Orb */}
         <Link
           href="/check"
-          className="group flex w-full flex-col items-center justify-center rounded-3xl bg-[#0F5C5A] px-4 py-5 text-center text-[#FFF8EC] shadow-[0_6px_20px_rgba(15,92,90,0.22)] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2A93B]"
+          className="animate-stagger-1 group relative flex w-full flex-col items-center justify-center overflow-hidden rounded-3xl px-4 py-5 text-center text-[#FFF9F0] shadow-[0_10px_28px_rgba(9,30,29,0.28)] ring-1 ring-white/15 transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2A93B]"
+          style={{
+            background:
+              "radial-gradient(100% 100% at 50% 15%, #166B67 0%, #0B2927 100%)",
+          }}
         >
-          <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#F2A93B] text-[#14231F] shadow-md transition-transform duration-150 group-hover:scale-105">
-            <svg
-              width="34"
-              height="34"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+          <div className="relative flex items-center justify-center">
+            <span
               aria-hidden="true"
-            >
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              <line x1="12" x2="12" y1="19" y2="22" />
-            </svg>
+              className="animate-mic-breathe pointer-events-none absolute h-[88px] w-[88px] rounded-full bg-[#F2A93B]"
+            />
+            <div className="relative z-10 flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#F2A93B] text-[#14231F] shadow-[0_6px_18px_rgba(242,169,59,0.45)] ring-2 ring-[#FFF9F0]/60 transition-transform duration-200 group-hover:scale-105">
+              <svg
+                width="34"
+                height="34"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" x2="12" y1="19" y2="22" />
+              </svg>
+            </div>
           </div>
-          <span className="mt-3 block text-[23px] font-extrabold leading-tight">
+
+          <span className="mt-3.5 block text-[23px] font-extrabold leading-tight tracking-tight">
             {copy.checkTitle}
           </span>
-          <span className="mt-0.5 block text-[16px] font-medium text-[#FFF8EC]/85">
+          <span className="mt-0.5 block text-[16px] font-medium text-[#FFF9F0]/80">
             {copy.checkSub}
           </span>
         </Link>
 
-        {/* Solid Red Full-Width Card: I Got Scammed */}
+        {/* Solid Crimson Emergency Card */}
         <button
           type="button"
           onClick={handleEmergencyTap}
-          className="flex w-full items-center justify-between gap-3 rounded-3xl bg-[#B3261E] px-4 py-3.5 text-left text-white shadow-[0_4px_14px_rgba(179,38,30,0.25)] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14231F]"
+          className="animate-stagger-2 flex w-full items-center justify-between gap-3 rounded-3xl bg-[#B3261E] px-4 py-3.5 text-left text-white shadow-[0_8px_22px_rgba(179,38,30,0.3)] ring-1 ring-white/15 transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14231F]"
         >
           <div className="min-w-0">
             <span className="block text-[21px] font-extrabold leading-tight">
@@ -192,7 +209,7 @@ export default function HomePage() {
               {copy.scamSub}
             </span>
           </div>
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/20">
             <svg
               width="22"
               height="22"
@@ -212,7 +229,7 @@ export default function HomePage() {
         {/* Slim Outlined Row: Practice Saying No */}
         <Link
           href="/drill"
-          className="flex min-h-[50px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-[#0F5C5A] bg-white px-4 py-2.5 text-[#14231F] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C5A]"
+          className="animate-stagger-3 flex min-h-[50px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-[#0F5C5A]/30 bg-white px-4 py-2.5 text-[#14231F] shadow-[0_2px_10px_rgba(20,35,31,0.05)] transition-all duration-150 active:scale-[0.97] hover:border-[#0F5C5A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C5A]"
         >
           <span className="text-[18px] font-bold text-[#0F5C5A]">
             {copy.drillTitle}
@@ -234,11 +251,11 @@ export default function HomePage() {
         </Link>
       </nav>
 
-      {/* Fixed Bottom Bar: Call 1930 */}
-      <footer className="sticky bottom-0 border-t border-[#0F5C5A]/15 bg-[#FFF8EC] px-4 py-2.5">
+      {/* Sticky Bottom Bar: Call 1930 */}
+      <footer className="animate-stagger-4 sticky bottom-0 border-t border-[#0F5C5A]/15 bg-[#FFF9F0]/95 px-4 py-2.5 backdrop-blur-sm">
         <a
           href="tel:1930"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#14231F] px-4 text-center text-[17px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#091E1D] px-4 text-center text-[17px] font-bold text-[#FFF9F0] shadow-sm ring-1 ring-white/10 transition-all duration-150 active:scale-[0.97]"
         >
           <svg
             width="20"
