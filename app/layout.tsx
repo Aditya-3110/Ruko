@@ -1,11 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Mukta } from "next/font/google";
+import {
+  Host_Grotesk,
+  JetBrains_Mono,
+  Noto_Sans_Devanagari,
+} from "next/font/google";
 import "./globals.css";
 
-const mukta = Mukta({
-  subsets: ["latin", "devanagari"],
+const hostGrotesk = Host_Grotesk({
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-mukta",
+  variable: "--font-host",
+  display: "swap",
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -27,14 +45,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={mukta.variable}>
+    <html
+      lang="en"
+      data-type="software"
+      className={`${hostGrotesk.variable} ${notoSansDevanagari.variable} ${jetbrainsMono.variable}`}
+    >
       <body
-        className="min-h-dvh overflow-x-hidden bg-[#FFF8EC] text-[#14231F] antialiased"
+        className="min-h-dvh overflow-x-hidden bg-[#F7F9F8] text-[#0E1716] antialiased md:bg-[#EBF0EE]"
         style={{
-          fontFamily: "var(--font-mukta), system-ui, -apple-system, sans-serif",
+          fontFamily:
+            "var(--font-host), var(--font-devanagari), system-ui, -apple-system, sans-serif",
         }}
       >
-        <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col overflow-x-hidden bg-[#FFF8EC] md:border-x md:border-[#0F5C5A]/15">
+        <div className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col overflow-x-hidden bg-[#F7F9F8] md:border-x md:border-[#06525C]/12 md:shadow-[0_24px_60px_rgba(6,82,92,0.08)]">
           {children}
         </div>
       </body>

@@ -100,21 +100,13 @@ export default function HomePage() {
   const copy = HOME_COPY[language];
 
   return (
-    <main className="flex min-h-dvh flex-col justify-between overflow-x-hidden bg-[#FFF9F0]">
-      {/* Cinematic Deep-Teal Header Stage */}
-      <header
-        className="animate-fade-slide-up rounded-b-[28px] px-3.5 pt-3.5 pb-4 text-[#FFF9F0] shadow-[0_8px_24px_rgba(9,30,29,0.22)] ring-1 ring-white/10"
-        style={{
-          background:
-            "radial-gradient(120% 120% at 50% 0%, #135E5B 0%, #091E1D 100%)",
-        }}
-      >
+    <main className="flex min-h-dvh flex-col justify-between overflow-x-hidden bg-[#F7F9F8]">
+      {/* Editorial Paper & Teal Top Bar */}
+      <header className="animate-fade-slide-up border-b border-[#06525C]/10 bg-white px-3.5 pt-3.5 pb-3.5">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex shrink-0 items-center gap-2">
-            <div className="shrink-0 rounded-2xl ring-1 ring-[#FFF7E8]/30">
-              <Logo className="h-9 w-9" />
-            </div>
-            <h1 className="shrink-0 text-[26px] font-extrabold leading-none tracking-tight text-[#FFF9F0]">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Logo className="h-9 w-9 shrink-0 rounded-xl shadow-xs" />
+            <h1 className="shrink-0 text-[26px] font-bold leading-none tracking-[-0.03em] text-[#06525C]">
               {copy.brand}
             </h1>
           </div>
@@ -122,7 +114,7 @@ export default function HomePage() {
           <div
             role="group"
             aria-label="Choose language"
-            className="inline-flex shrink-0 rounded-full bg-black/30 p-0.5 ring-1 ring-white/15"
+            className="inline-flex shrink-0 rounded-full border border-[#06525C]/12 bg-[#EBF0EE] p-0.5"
           >
             {LANGUAGE_LABELS.map((item) => {
               const active = language === item.id;
@@ -131,10 +123,10 @@ export default function HomePage() {
                   key={item.id}
                   type="button"
                   onClick={() => handleLanguageSelect(item.id)}
-                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-bold transition-all duration-200 ${
+                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-semibold transition-all duration-150 ${
                     active
-                      ? "bg-[#F2A93B] text-[#14231F] shadow-xs"
-                      : "text-[#FFF9F0]/85 hover:text-white"
+                      ? "bg-[#06525C] text-white shadow-xs"
+                      : "text-[#0E1716]/75 hover:text-[#06525C]"
                   }`}
                 >
                   {item.label}
@@ -144,7 +136,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <p className="mt-2 text-[16px] font-medium leading-snug text-[#FFF9F0]/85">
+        <p className="mt-2 text-[16px] font-medium leading-snug text-[#4B5E5B]">
           {copy.tagline}
         </p>
       </header>
@@ -154,21 +146,17 @@ export default function HomePage() {
         aria-label="Main actions"
         className="flex flex-1 flex-col justify-center gap-3 px-4 py-3"
       >
-        {/* Cinematic Deep-Teal Hero Card with Marigold Mic Orb */}
+        {/* Primary Focal Card: Check a message or call */}
         <Link
           href="/check"
-          className="animate-stagger-1 group relative flex w-full flex-col items-center justify-center overflow-hidden rounded-3xl px-4 py-5 text-center text-[#FFF9F0] shadow-[0_10px_28px_rgba(9,30,29,0.28)] ring-1 ring-white/15 transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2A93B]"
-          style={{
-            background:
-              "radial-gradient(100% 100% at 50% 15%, #166B67 0%, #0B2927 100%)",
-          }}
+          className="animate-stagger-1 taste-card group relative flex w-full flex-col items-center justify-center overflow-hidden rounded-3xl bg-[#06525C] px-4 py-5 text-center text-white shadow-[0_10px_28px_rgba(6,82,92,0.22)] ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#06525C]"
         >
           <div className="relative flex items-center justify-center">
             <span
               aria-hidden="true"
               className="animate-mic-breathe pointer-events-none absolute h-[88px] w-[88px] rounded-full bg-[#F2A93B]"
             />
-            <div className="relative z-10 flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#F2A93B] text-[#14231F] shadow-[0_6px_18px_rgba(242,169,59,0.45)] ring-2 ring-[#FFF9F0]/60 transition-transform duration-200 group-hover:scale-105">
+            <div className="relative z-10 flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#F2A93B] text-[#0E1716] shadow-[0_6px_18px_rgba(242,169,59,0.4)] ring-2 ring-white/70 transition-transform duration-200 group-hover:scale-105">
               <svg
                 width="34"
                 height="34"
@@ -187,22 +175,22 @@ export default function HomePage() {
             </div>
           </div>
 
-          <span className="mt-3.5 block text-[23px] font-extrabold leading-tight tracking-tight">
+          <span className="mt-3.5 block text-[23px] font-bold leading-tight tracking-[-0.02em]">
             {copy.checkTitle}
           </span>
-          <span className="mt-0.5 block text-[16px] font-medium text-[#FFF9F0]/80">
+          <span className="mt-0.5 block text-[16px] font-medium text-white/80">
             {copy.checkSub}
           </span>
         </Link>
 
-        {/* Solid Crimson Emergency Card */}
+        {/* High-Contrast Urgent Action: I got scammed */}
         <button
           type="button"
           onClick={handleEmergencyTap}
-          className="animate-stagger-2 flex w-full items-center justify-between gap-3 rounded-3xl bg-[#B3261E] px-4 py-3.5 text-left text-white shadow-[0_8px_22px_rgba(179,38,30,0.3)] ring-1 ring-white/15 transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14231F]"
+          className="animate-stagger-2 taste-card flex w-full items-center justify-between gap-3 rounded-3xl bg-[#B3261E] px-4 py-3.5 text-left text-white shadow-[0_8px_22px_rgba(179,38,30,0.25)] ring-1 ring-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B3261E]"
         >
           <div className="min-w-0">
-            <span className="block text-[21px] font-extrabold leading-tight">
+            <span className="block text-[21px] font-bold leading-tight tracking-[-0.01em]">
               {copy.scamTitle}
             </span>
             <span className="mt-0.5 block text-[15px] font-medium text-white/90">
@@ -226,12 +214,12 @@ export default function HomePage() {
           </div>
         </button>
 
-        {/* Slim Outlined Row: Practice Saying No */}
+        {/* Secondary Action: Practice saying no */}
         <Link
           href="/drill"
-          className="animate-stagger-3 flex min-h-[50px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-[#0F5C5A]/30 bg-white px-4 py-2.5 text-[#14231F] shadow-[0_2px_10px_rgba(20,35,31,0.05)] transition-all duration-150 active:scale-[0.97] hover:border-[#0F5C5A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C5A]"
+          className="animate-stagger-3 taste-card flex min-h-[50px] w-full items-center justify-between gap-3 rounded-2xl border border-[#06525C]/20 bg-white px-4 py-2.5 text-[#0E1716] shadow-[0_2px_8px_rgba(6,82,92,0.05)] hover:border-[#06525C]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06525C]"
         >
-          <span className="text-[18px] font-bold text-[#0F5C5A]">
+          <span className="text-[18px] font-semibold text-[#06525C]">
             {copy.drillTitle}
           </span>
           <svg
@@ -244,22 +232,22 @@ export default function HomePage() {
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="shrink-0 text-[#0F5C5A]"
+            className="shrink-0 text-[#06525C]"
           >
             <path d="m9 18 6-6-6-6" />
           </svg>
         </Link>
       </nav>
 
-      {/* Sticky Bottom Bar: Call 1930 */}
-      <footer className="animate-stagger-4 sticky bottom-0 border-t border-[#0F5C5A]/15 bg-[#FFF9F0]/95 px-4 py-2.5 backdrop-blur-sm">
+      {/* Persistent Bottom Bar: Call 1930 */}
+      <footer className="animate-stagger-4 sticky bottom-0 border-t border-[#06525C]/10 bg-[#F7F9F8]/95 px-4 py-2.5 backdrop-blur-sm">
         <a
           href="tel:1930"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#091E1D] px-4 text-center text-[17px] font-bold text-[#FFF9F0] shadow-sm ring-1 ring-white/10 transition-all duration-150 active:scale-[0.97]"
+          className="taste-card flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0E1716] px-4 text-center text-[16px] font-semibold text-white shadow-xs"
         >
           <svg
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"

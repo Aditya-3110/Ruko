@@ -1,10 +1,22 @@
 @import "tailwindcss";
 
+:root {
+  --bg: #f7f9f8;
+  --surface: #ebf0ee;
+  --ink: #06525c;
+  --ink-body: #0e1716;
+  --muted: #4b5e5b;
+  --urgent: #b3261e;
+  --amber: #f2a93b;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   html,
   body {
-    background-color: #fff9f0;
-    color: #14231f;
+    background-color: var(--bg);
+    color: var(--ink-body);
     font-size: 20px;
     line-height: 1.45;
     overflow-x: hidden;
@@ -17,14 +29,18 @@
   }
 }
 
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -42,10 +58,10 @@
   0%,
   100% {
     transform: scale(1);
-    opacity: 0.3;
+    opacity: 0.26;
   }
   50% {
-    transform: scale(1.12);
+    transform: scale(1.1);
     opacity: 0.08;
   }
 }
@@ -71,23 +87,23 @@
 }
 
 .animate-fade-slide-up {
-  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 0.42s var(--ease-enter) both;
 }
 
 .animate-stagger-1 {
-  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  animation: fadeSlideUp 0.45s var(--ease-enter) 0.04s both;
 }
 
 .animate-stagger-2 {
-  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.11s both;
+  animation: fadeSlideUp 0.45s var(--ease-enter) 0.1s both;
 }
 
 .animate-stagger-3 {
-  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.17s both;
+  animation: fadeSlideUp 0.45s var(--ease-enter) 0.16s both;
 }
 
 .animate-stagger-4 {
-  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.23s both;
+  animation: fadeSlideUp 0.45s var(--ease-enter) 0.22s both;
 }
 
 .animate-mic-breathe {
@@ -95,11 +111,11 @@
 }
 
 .animate-mic-ripple {
-  animation: micRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: micRipple 1.6s var(--ease-enter) infinite;
 }
 
 .animate-mic-ripple-delayed {
-  animation: micRipple 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite;
+  animation: micRipple 1.6s var(--ease-enter) 0.55s infinite;
 }
 
 .animate-wave-bar-1 {
@@ -120,4 +136,19 @@
 
 .animate-shimmer-bar {
   animation: shimmerBar 1.4s ease-in-out infinite;
+}
+
+.taste-card {
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .taste-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.taste-card:active {
+  transform: translateY(1px) scale(0.985);
 }

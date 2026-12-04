@@ -565,15 +565,9 @@ export default function CheckPage() {
   const verdictStyle = result ? VERDICT_STYLES[result.verdict] : null;
 
   return (
-    <main className="flex flex-1 flex-col justify-between overflow-x-hidden bg-[#FFF9F0]">
-      {/* Cinematic Deep-Teal Header */}
-      <header
-        className="sticky top-0 z-10 rounded-b-[24px] px-3 py-3 text-[#FFF9F0] shadow-[0_6px_20px_rgba(9,30,29,0.2)] ring-1 ring-white/10"
-        style={{
-          background:
-            "radial-gradient(120% 120% at 50% 0%, #135E5B 0%, #091E1D 100%)",
-        }}
-      >
+    <main className="flex flex-1 flex-col justify-between overflow-x-hidden bg-[#F7F9F8]">
+      {/* Editorial Paper & Teal Top Bar */}
+      <header className="sticky top-0 z-10 border-b border-[#06525C]/10 bg-white/95 px-3 py-3 backdrop-blur-md">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Link
@@ -584,7 +578,7 @@ export default function CheckPage() {
                 recognitionRef.current?.abort();
               }}
               aria-label={copy.back}
-              className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-white/15 px-2.5 text-[15px] font-bold text-[#FFF9F0] ring-1 ring-white/15 transition-all duration-150 active:scale-[0.97]"
+              className="taste-card inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-[#06525C]/15 bg-[#F7F9F8] px-2.5 text-[15px] font-semibold text-[#06525C]"
             >
               <svg
                 width="18"
@@ -601,13 +595,13 @@ export default function CheckPage() {
               </svg>
               <span>{copy.back}</span>
             </Link>
-            <Logo className="h-8 w-8 shrink-0 rounded-lg ring-1 ring-[#FFF7E8]/30" />
+            <Logo className="h-8 w-8 shrink-0 rounded-lg shadow-xs" />
           </div>
 
           <div
             role="group"
             aria-label="Choose language"
-            className="inline-flex shrink-0 rounded-full bg-black/30 p-0.5 ring-1 ring-white/15"
+            className="inline-flex shrink-0 rounded-full border border-[#06525C]/12 bg-[#EBF0EE] p-0.5"
           >
             {LANGUAGE_LABELS.map((item) => {
               const active = language === item.id;
@@ -620,10 +614,10 @@ export default function CheckPage() {
                     setLanguage(item.id);
                     setStoredLanguage(item.id);
                   }}
-                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-bold transition-all duration-150 ${
+                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-semibold transition-all duration-150 ${
                     active
-                      ? "bg-[#F2A93B] text-[#14231F]"
-                      : "text-[#FFF9F0]/85 hover:text-white"
+                      ? "bg-[#06525C] text-white shadow-xs"
+                      : "text-[#0E1716]/75 hover:text-[#06525C]"
                   }`}
                 >
                   {item.label}
@@ -959,12 +953,12 @@ export default function CheckPage() {
       <footer
         className={`sticky bottom-0 z-10 border-t px-4 py-2.5 ${
           !micSupported || errorMsg
-            ? "border-[#F2A93B] bg-[#FFF8EC]"
-            : "border-[#0F5C5A]/15 bg-white"
+            ? "border-[#F2A93B] bg-[#FFFBEB]"
+            : "border-[#06525C]/10 bg-white/95 backdrop-blur-md"
         }`}
       >
         {(!micSupported || errorMsg) && (
-          <p className="mb-2 text-[15px] font-bold text-[#0F5C5A]">
+          <p className="mb-2 text-[15px] font-semibold text-[#06525C]">
             {copy.fallbackLabel}
           </p>
         )}
@@ -982,13 +976,13 @@ export default function CheckPage() {
             onChange={(e) => setTextInput(e.target.value)}
             placeholder={copy.typePlaceholder}
             aria-label={copy.typePlaceholder}
-            className="min-h-[48px] min-w-0 flex-1 rounded-2xl border border-[#0F5C5A]/30 bg-[#FFF8EC] px-3.5 text-[16px] text-[#14231F] placeholder:text-[#14231F]/50 focus:border-[#0F5C5A] focus:outline-none"
+            className="min-h-[48px] min-w-0 flex-1 rounded-2xl border border-[#06525C]/25 bg-[#F7F9F8] px-3.5 text-[16px] text-[#0E1716] placeholder:text-[#4B5E5B]/70 focus:border-[#06525C] focus:outline-none"
           />
           <button
             type="submit"
             disabled={isLoading || (!textInput.trim() && !imagePreview)}
             aria-label={copy.send}
-            className="h-[48px] shrink-0 rounded-2xl bg-[#0F5C5A] px-4 text-[16px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97] disabled:bg-[#0F5C5A]/15 disabled:text-[#14231F]/65"
+            className="taste-card h-[48px] shrink-0 rounded-2xl bg-[#06525C] px-4 text-[16px] font-semibold text-white disabled:bg-[#EBF0EE] disabled:text-[#4B5E5B]"
           >
             {copy.send}
           </button>
