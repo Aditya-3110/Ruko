@@ -24,7 +24,6 @@ const LANGUAGE_LABELS: Array<{ id: Language; label: string }> = [
   { id: "hi", label: "हिंदी" },
   { id: "en", label: "English" },
   { id: "hinglish", label: "Hinglish" },
-  { id: "mr", label: "मराठी" },
 ];
 
 const URGENT_SPEECH: Record<Language, string> = {
@@ -184,12 +183,13 @@ export default function EmergencyPage() {
   const [isListening, setIsListening] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [micError, setMicError] = useState<string | null>(null);
+  const [micSupported, setMicSupported] = useState(true);
   const [summary, setSummary] = useState<EmergencyResponse | null>(null);
 
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const latestTranscriptRef = useRef("");
   const recognitionHandledRef = useRef(false);
-  const autoSpokeRef = useRef(false);
+  const hasSpokenUrgentRef = useRef(false);
 
   function speakOut(text: string, lang: Language) {
     speakText(text, lang, {
@@ -207,18 +207,23 @@ export default function EmergencyPage() {
 
   useEffect(() => {
     initVoices();
-    if (!autoSpokeRef.current) {
-      autoSpokeRef.current = true;
-      speakText(URGENT_SPEECH.hi, "hi", {
-        onStart: () => setIsSpeaking(true),
-        onEnd: () => setIsSpeaking(false),
-      });
+    setMicSupported(isSpeechRecognitionSupported());
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("spoken") === "1") {
+      hasSpokenUrgentRef.current = true;
     }
     return () => {
       stopSpeaking();
       recognitionRef.current?.abort();
     };
   }, []);
+
+  function handleUrgentCardFirstTap() {
+    if (hasSpokenUrgentRef.current) return;
+    hasSpokenUrgentRef.current = true;
+    unlockSpeechSynthesis();
+    speakOut(URGENT_SPEECH[language], language);
+  }
 
   function handleLanguageChange(nextLang: Language) {
     unlockSpeechSynthesis();
@@ -475,7 +480,10 @@ export default function EmergencyPage() {
       {phase === "urgent" && (
         <section className="flex flex-1 flex-col justify-center gap-5 px-5 py-6">
           {/* Urgent 1930 Guidance Card */}
-          <div className="rounded-2xl border-2 border-[#FECACA] border-l-4 border-l-[#B91C1C] bg-[#FEF2F2] p-5">
+          <div
+            onClick={handleUrgentCardFirstTap}
+            className="cursor-pointer rounded-2xl border-2 border-[#FECACA] border-l-4 border-l-[#B91C1C] bg-[#FEF2F2] p-5"
+          >
             <div className="inline-flex items-center gap-2 rounded-full border border-[#FECACA] bg-white px-3.5 py-1 text-[13px] font-bold tracking-wide text-[#B91C1C]">
               URGENT · CALL 1930
             </div>
@@ -788,8 +796,19 @@ export default function EmergencyPage() {
                 unlockSpeechSynthesis();
                 saveAnswerAndAdvance(textInput);
               }}
-              className="flex w-full flex-col gap-2.5"
+              className={`flex w-full flex-col gap-2.5 ${
+                !micSupported || micError
+                  ? "rounded-2xl border-2 border-[#1D4ED8] bg-[#EFF6FF] p-3"
+                  : ""
+              }`}
             >
+              {(!micSupported || micError) && (
+                <p className="text-[15px] font-bold text-[#1D4ED8]">
+                  {language === "hi"
+                    ? "नीचे लिखकर जवाब दें:"
+                    : "Type your answer below:"}
+                </p>
+              )}
               <input
                 type="text"
                 value={textInput}

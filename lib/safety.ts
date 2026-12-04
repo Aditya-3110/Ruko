@@ -1,39 +1,43 @@
 import type { CheckResponse, Language } from "./types";
 
 const NEGATION_PATTERN =
-  /\b(do not|don't|dont|never|not|avoid|refuse|stop|mat|nahi|nahin|kabhi nahi|mana)\b|मत|नहीं|ना|कभी नहीं/i;
+  /\b(do not|don't|dont|never|not|avoid|refuse|stop|mat|nahi|nahin|kabhi nahi|mana|na)\b|(?:^|[\s,।])(मत|नहीं|ना|न|कभी नहीं)(?=[\s,।]|$)/i;
 
 const SENSITIVE_REQUEST_PATTERNS: RegExp[] = [
   /\b(share|send|give|tell|enter|type|provide|verify|confirm|read out|batao|batayein|bhejo|bhejein|daalo|daalein)\b.{0,35}\b(otp|pin|cvv|password|passcode|mpin|upi pin|card number|account number|atm pin)\b/i,
-  /\b(otp|pin|cvv|password|mpin|upi pin|card number|account number)\b.{0,25}\b(batao|batayein|bhejo|bhejein|share|send|enter|daalo)\b/i,
+  /\b(otp|pin|cvv|password|mpin|upi pin|card number|account number)\b.{0,25}\b(batao|batayein|bhejo|bhejein|share|send|enter|daalo|बताएं|बताओ|भेजें|भेजो|डालें)\b/i,
   /\b(install|download|open|use)\b.{0,35}\b(anydesk|teamviewer|quicksupport|rustdesk|screen[- ]?shar|remote access|apk)\b/i,
   /\b(transfer|send|move|deposit|pay|shift)\b.{0,30}\b(money|amount|rupees|rs\.?|inr|funds|paise)\b/i,
 ];
 
-function isClauseSafe(clause: string): boolean {
-  const trimmed = clause.trim();
+function isSubClauseSafe(subClause: string): boolean {
+  const trimmed = subClause.trim();
   if (!trimmed) return true;
 
-  // Allow protective warnings that tell the user NOT to do these actions
-  if (NEGATION_PATTERN.test(trimmed)) {
-    return true;
-  }
-
+  let hasRiskyInstruction = false;
   for (const pattern of SENSITIVE_REQUEST_PATTERNS) {
     if (pattern.test(trimmed)) {
-      return false;
+      hasRiskyInstruction = true;
+      break;
     }
   }
 
-  return true;
+  if (!hasRiskyInstruction) {
+    return true;
+  }
+
+  // Allow risky keywords ONLY when a negation directly governs the action in the same sub-clause
+  return NEGATION_PATTERN.test(trimmed);
 }
 
 export function isTextSafe(text: string | null | undefined): boolean {
   if (!text) return true;
-  // Split into sentence/clause chunks so a negation in an unrelated sentence
-  // does not mask an unsafe instruction in another sentence.
-  const clauses = text.split(/[.!?\n;।]+/);
-  return clauses.every(isClauseSafe);
+  // Split on punctuation and conjunctions so a negation in one phrase
+  // cannot mask an unsafe instruction in the next phrase.
+  const subClauses = text.split(
+    /[.,;!?।\n]+|\b(?:but|lekin|and|aur)\b|(?:^|\s)(?:पर|लेकिन|और)(?=\s|$)/i
+  );
+  return subClauses.every(isSubClauseSafe);
 }
 
 function getSafeFallback(language: Language): CheckResponse {

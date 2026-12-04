@@ -8,7 +8,8 @@ import type {
 } from "@/app/emergency/types";
 
 const GEMINI_PRIMARY_MODEL = "gemini-2.5-flash";
-const GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const GEMINI_FALLBACK_MODEL = "gemini-2.5-flash-lite";
+const GEMINI_TIMEOUT_MS = 8000;
 
 function getGeminiUrl(model: string): string {
   return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -294,21 +295,34 @@ export async function POST(req: NextRequest) {
       },
     };
 
-    let geminiRes = await fetch(`${getGeminiUrl(GEMINI_PRIMARY_MODEL)}?key=${apiKey}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(geminiPayload),
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
 
-    if (geminiRes.status === 404) {
+    let geminiRes: Response;
+    try {
       geminiRes = await fetch(
-        `${getGeminiUrl(GEMINI_FALLBACK_MODEL)}?key=${apiKey}`,
+        `${getGeminiUrl(GEMINI_PRIMARY_MODEL)}?key=${apiKey}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
           body: JSON.stringify(geminiPayload),
         }
       );
+
+      if (!geminiRes.ok) {
+        geminiRes = await fetch(
+          `${getGeminiUrl(GEMINI_FALLBACK_MODEL)}?key=${apiKey}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify(geminiPayload),
+          }
+        );
+      }
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     if (!geminiRes.ok) {

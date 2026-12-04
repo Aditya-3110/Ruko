@@ -185,22 +185,30 @@ export function createSpeechRecognition(
 
   const recognition = new Recognition();
   recognition.lang = getSpeechLocale(language);
-  recognition.continuous = true;
-  recognition.interimResults = true;
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  const originalStart = recognition.start.bind(recognition);
+  recognition.start = () => {
+    stopSpeaking();
+    originalStart();
+  };
 
   recognition.onresult = (event) => {
-    let combined = "";
-    let hasFinal = false;
+    const finalChunks: string[] = [];
     for (let i = 0; i < event.results.length; i++) {
       const result = event.results[i];
-      if (result[0]?.transcript) {
-        combined += result[0].transcript + " ";
-      }
-      if (result.isFinal) {
-        hasFinal = true;
+      if (result.isFinal && result[0]?.transcript) {
+        const piece = result[0].transcript.trim();
+        if (piece && finalChunks[finalChunks.length - 1] !== piece) {
+          finalChunks.push(piece);
+        }
       }
     }
-    handlers.onTranscript(combined.trim(), hasFinal);
+    const finalText = finalChunks.join(" ").trim();
+    if (finalText) {
+      handlers.onTranscript(finalText, true);
+    }
   };
 
   recognition.onerror = (event) => {

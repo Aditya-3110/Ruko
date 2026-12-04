@@ -1,6 +1,21 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { speakText, unlockSpeechSynthesis } from "@/lib/speech";
+
+const URGENT_1930_SPEECH =
+  "घबराइए मत। सबसे पहले अभी 1930 पर कॉल करें और अपने बैंक के ऑफिशियल नंबर पर कॉल करके पेमेंट रुकवाएं।";
 
 export default function HomePage() {
+  const router = useRouter();
+
+  function handleEmergencyTap() {
+    unlockSpeechSynthesis();
+    speakText(URGENT_1930_SPEECH, "hi");
+    router.push("/emergency?spoken=1");
+  }
+
   return (
     <main className="flex flex-1 flex-col justify-between px-5 py-7">
       {/* Clean Top Header */}
@@ -77,11 +92,12 @@ export default function HomePage() {
         </Link>
 
         {/* Emergency Red Card: I Got Scammed */}
-        <Link
-          href="/emergency"
-          className="group flex w-full flex-col justify-between rounded-2xl border-2 border-[#FECACA] bg-[#FEF2F2] p-6 text-[#0F172A] transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
+        <button
+          type="button"
+          onClick={handleEmergencyTap}
+          className="group flex w-full flex-col justify-between rounded-2xl border-2 border-[#FECACA] bg-[#FEF2F2] p-6 text-left text-[#0F172A] transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
         >
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex w-full items-start justify-between gap-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#FECACA] bg-white text-[#B91C1C]">
               <svg
                 width="24"
@@ -113,7 +129,7 @@ export default function HomePage() {
               Call 1930 &amp; report fast
             </span>
           </div>
-        </Link>
+        </button>
 
         {/* Practice Blue Card: Scam Call Drill (Part C) */}
         <Link

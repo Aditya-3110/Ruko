@@ -168,8 +168,53 @@ const LANGUAGE_LABELS: Array<{ id: Language; label: string }> = [
   { id: "hi", label: "हिंदी" },
   { id: "en", label: "English" },
   { id: "hinglish", label: "Hinglish" },
-  { id: "mr", label: "मराठी" },
 ];
+
+async function resizeImageToJpeg(
+  file: File,
+  maxDimension = 1280,
+  quality = 0.8
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let { width, height } = img;
+        if (width > maxDimension || height > maxDimension) {
+          if (width >= height) {
+            height = Math.round((height * maxDimension) / width);
+            width = maxDimension;
+          } else {
+            width = Math.round((width * maxDimension) / height);
+            height = maxDimension;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error("Canvas context unavailable"));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        URL.revokeObjectURL(objectUrl);
+        resolve(dataUrl);
+      } catch (err) {
+        URL.revokeObjectURL(objectUrl);
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("Failed to load image"));
+    };
+    img.src = objectUrl;
+  });
+}
 
 export default function CheckPage() {
   const [language, setLanguage] = useState<Language>("hi");
@@ -186,6 +231,7 @@ export default function CheckPage() {
   const [followUpCount, setFollowUpCount] = useState(0);
   const [result, setResult] = useState<CheckResponse | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [micSupported, setMicSupported] = useState(true);
   const [lastPayload, setLastPayload] = useState<{
     text: string;
     img?: string;
@@ -198,6 +244,7 @@ export default function CheckPage() {
 
   useEffect(() => {
     initVoices();
+    setMicSupported(isSpeechRecognitionSupported());
     return () => {
       stopSpeaking();
       recognitionRef.current?.abort();
@@ -350,23 +397,22 @@ export default function CheckPage() {
     }
   }
 
-  function handleImageSelect(event: React.ChangeEvent<HTMLInputElement>) {
+  async function handleImageSelect(event: React.ChangeEvent<HTMLInputElement>) {
     unlockSpeechSynthesis();
     const file = event.target.files?.[0];
+    event.target.value = "";
     if (!file) return;
 
-    const mime = file.type || "image/jpeg";
-    setImageMimeType(mime);
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = typeof reader.result === "string" ? reader.result : null;
-      if (!dataUrl) return;
-      setImagePreview(dataUrl);
-      void submitCheck(textInput || transcript, dataUrl, mime);
-    };
-    reader.readAsDataURL(file);
-    event.target.value = "";
+    try {
+      const resizedDataUrl = await resizeImageToJpeg(file, 1280, 0.8);
+      setImageMimeType("image/jpeg");
+      setImagePreview(resizedDataUrl);
+      void submitCheck(textInput || transcript, resizedDataUrl, "image/jpeg");
+    } catch {
+      const calmErr = getCalmErrorSpeech(language);
+      setErrorMsg(calmErr);
+      playSpokenReply(calmErr, language);
+    }
   }
 
   function handleReset() {
@@ -735,8 +781,21 @@ export default function CheckPage() {
         )}
       </section>
 
-      {/* Subtle Fallback Text Input */}
-      <footer className="border-t border-[#E2E8F0] bg-[#F7F8FA] px-4 py-3">
+      {/* Fallback Text Input */}
+      <footer
+        className={`border-t px-4 py-3 ${
+          !micSupported || errorMsg
+            ? "border-[#1D4ED8] bg-[#EFF6FF]"
+            : "border-[#E2E8F0] bg-[#F7F8FA]"
+        }`}
+      >
+        {(!micSupported || errorMsg) && (
+          <p className="mb-2 text-[15px] font-bold text-[#1D4ED8]">
+            {language === "hi"
+              ? "माइक काम न करे तो यहाँ लिखकर जाँचें:"
+              : "Type or paste the message here to check:"}
+          </p>
+        )}
         <form
           onSubmit={(e) => {
             e.preventDefault();

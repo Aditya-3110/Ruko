@@ -7,8 +7,47 @@ import type {
   Verdict,
 } from "@/lib/types";
 
-const GEMINI_API_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+const GEMINI_PRIMARY_MODEL = "gemini-2.5-flash";
+const GEMINI_FALLBACK_MODEL = "gemini-2.5-flash-lite";
+const GEMINI_TIMEOUT_MS = 8000;
+
+function getGeminiUrl(model: string): string {
+  return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+}
+
+function buildNotSureFallback(language: Language): CheckResponse {
+  if (language === "hi") {
+    return {
+      verdict: "not_sure",
+      reason: "अभी हम इसकी पूरी जाँच नहीं कर पाए, इसलिए सावधान रहें।",
+      nextStep:
+        "पैसे न भेजें, कुछ भी साझा न करें और अपने बैंक के आधिकारिक नंबर पर कॉल करें।",
+      followUpQuestion: null,
+      spokenReply:
+        "अभी हम पक्का नहीं कह सकते। कृपया कोई भी पैसे न भेजें और ओटीपी या जानकारी साझा न करें। अपने बैंक के आधिकारिक नंबर पर कॉल करके पूछें।",
+    };
+  }
+  if (language === "hinglish") {
+    return {
+      verdict: "not_sure",
+      reason: "Abhi hum iski poori jaanch nahi kar paaye, isliye savdhaan rahein.",
+      nextStep:
+        "Paise na bhejein, kuch bhi share na karein aur apne bank ke official number par call karein.",
+      followUpQuestion: null,
+      spokenReply:
+        "Abhi hum pakka nahi keh sakte. Kripya koi bhi paise na bhejein aur OTP ya details share na karein. Apne bank ke official number par call karke confirm karein.",
+    };
+  }
+  return {
+    verdict: "not_sure",
+    reason: "We could not complete the check right now, so please be careful.",
+    nextStep:
+      "Do not pay or share anything, and call your bank's official number.",
+    followUpQuestion: null,
+    spokenReply:
+      "We could not complete the check right now. Please do not pay any money or share any details. Call your bank's official number to verify.",
+  };
+}
 
 const VALID_VERDICTS: Verdict[] = [
   "scam",
@@ -167,19 +206,40 @@ export async function POST(req: NextRequest) {
       },
     };
 
-    const geminiRes = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(geminiPayload),
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
+
+    let geminiRes: Response;
+    try {
+      geminiRes = await fetch(
+        `${getGeminiUrl(GEMINI_PRIMARY_MODEL)}?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify(geminiPayload),
+        }
+      );
+
+      if (!geminiRes.ok) {
+        geminiRes = await fetch(
+          `${getGeminiUrl(GEMINI_FALLBACK_MODEL)}?key=${apiKey}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify(geminiPayload),
+          }
+        );
+      }
+    } finally {
+      clearTimeout(timeoutId);
+    }
 
     if (!geminiRes.ok) {
       const errText = await geminiRes.text();
       console.error("Gemini API error:", geminiRes.status, errText);
-      return NextResponse.json(
-        { error: "Unable to analyze right now. Please try again." },
-        { status: 502 }
-      );
+      return NextResponse.json(buildNotSureFallback(language));
     }
 
     const geminiData = await geminiRes.json();
@@ -187,10 +247,7 @@ export async function POST(req: NextRequest) {
       geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!rawText) {
-      return NextResponse.json(
-        { error: "Empty response from analysis service." },
-        { status: 502 }
-      );
+      return NextResponse.json(buildNotSureFallback(language));
     }
 
     const parsed = JSON.parse(rawText) as Partial<CheckResponse>;
@@ -226,9 +283,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(safeResponse);
   } catch (error) {
     console.error("POST /api/check error:", error);
-    return NextResponse.json(
-      { error: "Something went wrong while checking. Please try again." },
-      { status: 500 }
-    );
+    return NextResponse.json(buildNotSureFallback("en"));
   }
 }
