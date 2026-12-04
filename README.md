@@ -4,7 +4,6 @@
 > A voice-first, zero-jargon mobile web app protecting Indians aged 50–65 from phone, WhatsApp, SMS, and UPI scams—in **Hindi**, **English**, and **Hinglish**.
 
 - **Live App:** [ruko-zeta.vercel.app](https://ruko-zeta.vercel.app/)
-- **Demo Video:** `[Add demo video link here]`
 
 ---
 
