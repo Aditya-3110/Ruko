@@ -2,7 +2,7 @@
 
 Voice-first mobile web app built to help Indians aged 50–65 pause and check suspicious calls, messages, links, or screenshots before acting.
 
-- **Live Demo:** `https://ruko-zeta.vercel.app/`
+- **Live Demo:** `\href{https://ruko-zeta.vercel.app/}{ruko-zeta.vercel.app}`
 
 ---
 
