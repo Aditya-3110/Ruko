@@ -475,9 +475,12 @@ export default function CheckPage() {
         latestTranscriptRef.current = text;
         setTranscript(text);
       },
-      onError: () => {
+      onError: (errorCode) => {
         recognitionAbortedRef.current = true;
         setIsListening(false);
+        if (errorCode === "aborted") {
+          return;
+        }
         const micErr = getMicErrorSpeech(language);
         setErrorMsg(micErr);
         playSpokenReply(micErr, language);
@@ -973,6 +976,8 @@ export default function CheckPage() {
           className="flex w-full items-center gap-2"
         >
           <input
+            id="check-message-input"
+            name="message"
             type="text"
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}

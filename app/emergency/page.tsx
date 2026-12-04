@@ -832,6 +832,8 @@ export default function EmergencyPage() {
                 </p>
               )}
               <input
+                id="emergency-answer-input"
+                name="emergencyAnswer"
                 type="text"
                 value={textInput}
                 onChange={(e) => setTextInput(e.target.value)}

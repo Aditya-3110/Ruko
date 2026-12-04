@@ -663,6 +663,8 @@ export default function DrillPage() {
               className="flex gap-2"
             >
               <input
+                id="drill-reply-input"
+                name="drillReply"
                 type="text"
                 value={typedInput}
                 onChange={(e) => setTypedInput(e.target.value)}

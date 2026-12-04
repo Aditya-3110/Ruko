@@ -312,6 +312,7 @@ export async function POST(req: NextRequest) {
           ],
         },
         temperature: 0.2,
+        thinkingConfig: { thinkingBudget: 0 },
       },
     };
 

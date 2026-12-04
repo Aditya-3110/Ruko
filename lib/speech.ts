@@ -210,7 +210,7 @@ export function createSpeechRecognition(
   const recognition = new Recognition();
   recognition.lang = getSpeechLocale(language);
   recognition.continuous = false;
-  recognition.interimResults = false;
+  recognition.interimResults = true;
 
   const originalStart = recognition.start.bind(recognition);
   recognition.start = () => {
@@ -220,18 +220,24 @@ export function createSpeechRecognition(
 
   recognition.onresult = (event) => {
     const finalChunks: string[] = [];
+    const interimChunks: string[] = [];
     for (let i = 0; i < event.results.length; i++) {
       const result = event.results[i];
-      if (result.isFinal && result[0]?.transcript) {
-        const piece = result[0].transcript.trim();
-        if (piece && finalChunks[finalChunks.length - 1] !== piece) {
+      const piece = result[0]?.transcript?.trim();
+      if (!piece) continue;
+      if (result.isFinal) {
+        if (finalChunks[finalChunks.length - 1] !== piece) {
           finalChunks.push(piece);
         }
+      } else {
+        interimChunks.push(piece);
       }
     }
     const finalText = finalChunks.join(" ").trim();
-    if (finalText) {
-      handlers.onTranscript(finalText, true);
+    const interimText = interimChunks.join(" ").trim();
+    const combined = [finalText, interimText].filter(Boolean).join(" ").trim();
+    if (combined) {
+      handlers.onTranscript(combined, Boolean(finalText && !interimText));
     }
   };
 

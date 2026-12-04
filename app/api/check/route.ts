@@ -149,6 +149,7 @@ export async function POST(req: NextRequest) {
         : "en";
 
     if (!apiKey) {
+      console.error("POST /api/check: GEMINI_API_KEY is missing");
       return NextResponse.json(buildNotSureFallback(language));
     }
     const followUpCount =
@@ -224,6 +225,7 @@ export async function POST(req: NextRequest) {
           ],
         },
         temperature: 0.2,
+        thinkingConfig: { thinkingBudget: 0 },
       },
     };
 
@@ -235,6 +237,10 @@ export async function POST(req: NextRequest) {
     );
 
     if (!geminiRes || !geminiRes.ok) {
+      console.warn(
+        "POST /api/check: primary model failed/timed out, trying fallback",
+        geminiRes?.status ?? "timeout"
+      );
       geminiRes = await fetchGeminiWithTimeout(
         GEMINI_FALLBACK_MODEL,
         apiKey,
@@ -244,6 +250,10 @@ export async function POST(req: NextRequest) {
     }
 
     if (!geminiRes || !geminiRes.ok) {
+      console.error(
+        "POST /api/check: fallback model also failed/timed out",
+        geminiRes?.status ?? "timeout"
+      );
       return NextResponse.json(buildNotSureFallback(language));
     }
 
