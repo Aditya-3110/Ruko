@@ -433,14 +433,15 @@ export default function EmergencyPage() {
   return (
     <main className="flex flex-1 flex-col justify-between overflow-x-hidden bg-[#F7F9F8]">
       {/* Editorial Paper & Teal Top Bar */}
-      <header className="sticky top-0 z-10 border-b border-[#06525C]/10 bg-white/95 px-3 py-3 backdrop-blur-md">
+      {/* Header */}
+      <header className="sticky top-0 z-10 border-b border-[#1f3038]/10 bg-white/95 px-4 py-3 backdrop-blur-md">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Link
               href="/"
               onClick={() => cleanupAudio()}
               aria-label={language === "hi" ? "वापस" : "Back"}
-              className="taste-card inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-[#06525C]/15 bg-[#F7F9F8] px-2.5 text-[15px] font-semibold text-[#06525C]"
+              className="taste-card inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-[#1f3038]/12 bg-[#ecf0f2] px-2.5 text-[15px] font-medium text-[#1f3038]"
             >
               <svg
                 width="18"
@@ -452,6 +453,7 @@ export default function EmergencyPage() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
+                className="text-[#0d7480]"
               >
                 <path d="m15 18-6-6 6-6" />
               </svg>
@@ -469,7 +471,7 @@ export default function EmergencyPage() {
           <div
             role="group"
             aria-label="Choose language"
-            className="inline-flex shrink-0 rounded-full border border-[#06525C]/12 bg-[#EBF0EE] p-0.5"
+            className="inline-flex shrink-0 rounded-full border border-[#1f3038]/10 bg-[#ecf0f2] p-0.5"
           >
             {LANGUAGE_LABELS.map((item) => {
               const active = language === item.id;
@@ -478,10 +480,10 @@ export default function EmergencyPage() {
                   key={item.id}
                   type="button"
                   onClick={() => handleLanguageChange(item.id)}
-                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-semibold transition-all duration-150 ${
+                  className={`min-h-[44px] rounded-full px-2 text-[12px] font-medium transition-all duration-150 ${
                     active
-                      ? "bg-[#06525C] text-white shadow-xs"
-                      : "text-[#0E1716]/75 hover:text-[#06525C]"
+                      ? "bg-[#0d7480] text-white shadow-xs hover:bg-[#0a5f69]"
+                      : "text-[#1f3038] hover:bg-[#0d7480]/12"
                   }`}
                 >
                   {item.label}
@@ -835,7 +837,7 @@ export default function EmergencyPage() {
                 onChange={(e) => setTextInput(e.target.value)}
                 placeholder={currentQuestion.placeholder[language]}
                 aria-label={currentQuestion.prompt[language]}
-                className="min-h-[50px] min-w-0 w-full rounded-2xl border border-[#0F5C5A]/30 bg-white px-4 text-[17px] text-[#14231F] placeholder:text-[#14231F]/50 focus:border-[#0F5C5A] focus:outline-none"
+                className="min-h-[50px] min-w-0 w-full rounded-2xl border border-[#0F5C5A]/30 bg-white px-4 text-[17px] text-[#14231F] placeholder:text-[#14231F]/50 focus:border-[#0d7480] focus:outline-2 focus:outline-offset-0 focus:outline-[#0d7480]"
               />
               <div className="grid grid-cols-3 gap-2">
                 <button

@@ -1,29 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Host_Grotesk,
-  JetBrains_Mono,
-  Noto_Sans_Devanagari,
-} from "next/font/google";
+import { Hanken_Grotesk, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 
-const hostGrotesk = Host_Grotesk({
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-host",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-hanken",
   display: "swap",
 });
 
 const notoSansDevanagari = Noto_Sans_Devanagari({
   subsets: ["devanagari"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-devanagari",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -31,12 +20,29 @@ export const metadata: Metadata = {
   title: "Ruko — Scam Protection | रुको",
   description:
     "Voice-first scam protection for seniors. Check suspicious calls, messages, or links before you act.",
+  openGraph: {
+    title: "Ruko — Scam Protection | रुको",
+    description:
+      "Voice-first scam protection for seniors. Check suspicious calls, messages, or links before you act.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Ruko — Scam Protection | रुको",
+    description:
+      "Voice-first scam protection for seniors. Check suspicious calls, messages, or links before you act.",
+  },
+  other: {
+    "page-type": "service",
+    "site-kind": "other",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  themeColor: "#0d7480",
 };
 
 export default function RootLayout({
@@ -47,17 +53,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-type="software"
-      className={`${hostGrotesk.variable} ${notoSansDevanagari.variable} ${jetbrainsMono.variable}`}
+      data-type="service"
+      data-radius="soft"
+      className={`${hankenGrotesk.variable} ${notoSansDevanagari.variable}`}
     >
       <body
-        className="min-h-dvh overflow-x-hidden bg-[#F7F9F8] text-[#0E1716] antialiased md:bg-[#EBF0EE]"
+        className="min-h-dvh overflow-x-hidden bg-[#f7f9fa] text-[#1f3038] antialiased md:bg-[#ecf0f2]"
         style={{
-          fontFamily:
-            "var(--font-host), var(--font-devanagari), system-ui, -apple-system, sans-serif",
+          fontFamily: "var(--font-text)",
         }}
       >
-        <div className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col overflow-x-hidden bg-[#F7F9F8] md:border-x md:border-[#06525C]/12 md:shadow-[0_24px_60px_rgba(6,82,92,0.08)]">
+        <div className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col overflow-x-hidden bg-[#f7f9fa] md:border-x md:border-[#1f3038]/10 md:shadow-[0_24px_60px_rgba(31,48,56,0.08)]">
           {children}
         </div>
       </body>

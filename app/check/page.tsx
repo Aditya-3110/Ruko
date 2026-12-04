@@ -567,7 +567,8 @@ export default function CheckPage() {
   return (
     <main className="flex flex-1 flex-col justify-between overflow-x-hidden bg-[#F7F9F8]">
       {/* Editorial Paper & Teal Top Bar */}
-      <header className="sticky top-0 z-10 border-b border-[#06525C]/10 bg-white/95 px-3 py-3 backdrop-blur-md">
+      {/* Header */}
+      <header className="sticky top-0 z-10 border-b border-[#1f3038]/10 bg-white/95 px-4 py-3 backdrop-blur-md">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Link
@@ -578,7 +579,7 @@ export default function CheckPage() {
                 recognitionRef.current?.abort();
               }}
               aria-label={copy.back}
-              className="taste-card inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-[#06525C]/15 bg-[#F7F9F8] px-2.5 text-[15px] font-semibold text-[#06525C]"
+              className="taste-card inline-flex h-10 shrink-0 items-center gap-1 rounded-xl border border-[#1f3038]/12 bg-[#ecf0f2] px-2.5 text-[15px] font-medium text-[#1f3038]"
             >
               <svg
                 width="18"
@@ -590,6 +591,7 @@ export default function CheckPage() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
+                className="text-[#0d7480]"
               >
                 <path d="m15 18-6-6 6-6" />
               </svg>
@@ -601,7 +603,7 @@ export default function CheckPage() {
           <div
             role="group"
             aria-label="Choose language"
-            className="inline-flex shrink-0 rounded-full border border-[#06525C]/12 bg-[#EBF0EE] p-0.5"
+            className="inline-flex shrink-0 rounded-full border border-[#1f3038]/10 bg-[#ecf0f2] p-0.5"
           >
             {LANGUAGE_LABELS.map((item) => {
               const active = language === item.id;
@@ -614,10 +616,10 @@ export default function CheckPage() {
                     setLanguage(item.id);
                     setStoredLanguage(item.id);
                   }}
-                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-semibold transition-all duration-150 ${
+                  className={`min-h-[44px] rounded-full px-2 text-[12px] font-medium transition-all duration-150 ${
                     active
-                      ? "bg-[#06525C] text-white shadow-xs"
-                      : "text-[#0E1716]/75 hover:text-[#06525C]"
+                      ? "bg-[#0d7480] text-white shadow-xs hover:bg-[#0a5f69]"
+                      : "text-[#1f3038] hover:bg-[#0d7480]/12"
                   }`}
                 >
                   {item.label}
@@ -804,10 +806,10 @@ export default function CheckPage() {
                   onClick={handleMicToggle}
                   aria-pressed={isListening}
                   aria-label={isListening ? copy.tapToStop : copy.tapToSpeak}
-                  className={`relative z-10 flex h-[160px] w-[160px] items-center justify-center rounded-full border-4 shadow-lg transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F5C5A] ${
+                  className={`taste-card relative z-10 flex h-[160px] w-[160px] items-center justify-center rounded-full border-4 shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d7480] ${
                     isListening
                       ? "border-[#7F1D1D] bg-[#B3261E] text-white"
-                      : "border-[#0F5C5A] bg-[#F2A93B] text-[#14231F]"
+                      : "border-[#0d7480]/20 bg-[#0d7480] text-white"
                   }`}
                 >
                   {isListening ? (
@@ -976,7 +978,7 @@ export default function CheckPage() {
             onChange={(e) => setTextInput(e.target.value)}
             placeholder={copy.typePlaceholder}
             aria-label={copy.typePlaceholder}
-            className="min-h-[48px] min-w-0 flex-1 rounded-2xl border border-[#06525C]/25 bg-[#F7F9F8] px-3.5 text-[16px] text-[#0E1716] placeholder:text-[#4B5E5B]/70 focus:border-[#06525C] focus:outline-none"
+            className="min-h-[48px] min-w-0 flex-1 rounded-2xl border border-[#1f3038]/20 bg-[#f7f9fa] px-3.5 text-[16px] text-[#1f3038] placeholder:text-[#5d6b72] focus:border-[#0d7480] focus:outline-2 focus:outline-offset-0 focus:outline-[#0d7480]"
           />
           <button
             type="submit"

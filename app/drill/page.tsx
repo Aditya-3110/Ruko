@@ -467,10 +467,10 @@ export default function DrillPage() {
                   setLanguage(item.id);
                   setStoredLanguage(item.id);
                 }}
-                className={`min-h-[32px] rounded-full px-2 text-[12px] font-semibold transition-all duration-150 ${
+                className={`min-h-[44px] rounded-full px-2 text-[12px] font-semibold transition-all duration-150 ${
                   language === item.id
-                    ? "bg-[#06525C] text-white shadow-xs"
-                    : "text-[#0E1716]/75 hover:text-[#06525C]"
+                    ? "bg-[#0d7480] text-white shadow-xs hover:bg-[#0a5f69]"
+                    : "text-[#1f3038] hover:bg-[#0d7480]/12"
                 }`}
               >
                 {item.label}
@@ -667,7 +667,7 @@ export default function DrillPage() {
                 value={typedInput}
                 onChange={(e) => setTypedInput(e.target.value)}
                 placeholder={ui.typePlaceholder}
-                className="min-h-[50px] min-w-0 flex-1 rounded-2xl border border-[#0F5C5A]/30 bg-white px-4 text-base font-medium text-[#14231F] focus:border-[#0F5C5A] focus:outline-none"
+                className="min-h-[50px] min-w-0 flex-1 rounded-2xl border border-[#1f3038]/20 bg-white px-4 text-base font-medium text-[#1f3038] focus:border-[#0d7480] focus:outline-2 focus:outline-offset-0 focus:outline-[#0d7480]"
               />
               <button
                 type="submit"
