@@ -62,7 +62,7 @@ const UI_TEXT: Record<
   }
 > = {
   hi: {
-    back: "← होम",
+    back: "वापस",
     title: "नकली कॉल अभ्यास",
     subtitle: "असली कॉल से पहले 'नहीं' बोलने का अभ्यास करें",
     chooseCall: "अभ्यास के लिए एक कॉल चुनें:",
@@ -92,7 +92,7 @@ const UI_TEXT: Record<
     micUnavailable: "माइक उपलब्ध नहीं है। नीचे लिखकर जवाब दें।",
   },
   en: {
-    back: "← Home",
+    back: "Back",
     title: "Scam Call Practice",
     subtitle: "Practise saying NO to a fake scam caller safely",
     chooseCall: "Pick a practice call:",
@@ -122,7 +122,7 @@ const UI_TEXT: Record<
     micUnavailable: "Microphone not available. You can type your reply below.",
   },
   hinglish: {
-    back: "← Home",
+    back: "Vaapas",
     title: "Scam Call Practice",
     subtitle: "Asli call se pehle 'Nahi' bolne ki practice karein",
     chooseCall: "Practice ke liye ek call chunein:",
@@ -435,6 +435,19 @@ export default function DrillPage() {
               onClick={() => stopSpeaking()}
               className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-white/15 px-2.5 text-[15px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97]"
             >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
               <span>{ui.back}</span>
             </Link>
             <Logo className="h-8 w-8 shrink-0 rounded-lg border border-[#FFF7E8]/25" />
@@ -490,16 +503,16 @@ export default function DrillPage() {
                 type="button"
                 disabled={isLoading}
                 onClick={() => void startScenario(s.id)}
-                className="flex w-full items-center gap-4 rounded-3xl border-4 border-amber-900 bg-amber-50 p-5 text-left shadow-sm transition-transform active:scale-[0.98] hover:bg-amber-100"
+                className="flex w-full items-center gap-3 rounded-2xl border-2 border-[#0F5C5A]/20 bg-white px-3.5 py-4 text-left shadow-xs transition-all duration-150 active:scale-[0.97] hover:border-[#0F5C5A]"
               >
-                <span className="text-4xl" aria-hidden="true">
+                <span className="shrink-0 text-3xl" aria-hidden="true">
                   {s.icon}
                 </span>
-                <div className="flex-1">
-                  <div className="text-xl font-extrabold text-slate-950">
+                <div className="min-w-0 flex-1">
+                  <div className="text-[19px] font-extrabold leading-snug text-[#14231F]">
                     {s.title}
                   </div>
-                  <div className="mt-1 text-base font-medium text-slate-700">
+                  <div className="mt-0.5 text-[15px] font-medium leading-snug text-[#14231F]/75">
                     {s.subtitle}
                   </div>
                 </div>

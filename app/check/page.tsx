@@ -629,7 +629,7 @@ export default function CheckPage() {
       </header>
 
       {/* Center Stage (mic placed higher) */}
-      <section className="flex flex-1 flex-col justify-start gap-4 px-4 pt-5 pb-4">
+      <section className="flex flex-1 flex-col justify-start gap-3 px-4 pt-3 pb-3">
         {/* Error Card */}
         {errorMsg && (
           <div
@@ -777,7 +777,7 @@ export default function CheckPage() {
 
         {/* Elevated Voice Stage Card with 160px Mic */}
         {(!result || result.followUpQuestion !== null) && !isLoading && (
-          <div className="animate-fade-slide-up flex flex-col items-center gap-4 rounded-3xl border border-[#0F5C5A]/15 bg-white p-5 shadow-[0_2px_8px_rgba(20,35,31,0.05),0_12px_28px_rgba(20,35,31,0.07)]">
+          <div className="animate-fade-slide-up flex flex-col items-center gap-3 rounded-3xl border border-[#0F5C5A]/15 bg-white p-4 shadow-[0_2px_8px_rgba(20,35,31,0.05),0_12px_28px_rgba(20,35,31,0.07)]">
             <div className="flex flex-col items-center pt-1">
               <div className="relative flex items-center justify-center">
                 {!isListening && (
@@ -949,9 +949,9 @@ export default function CheckPage() {
         )}
       </section>
 
-      {/* Fallback Text Input (min-w-0 + shrink-0 so Send never clips at 360px) */}
+      {/* Fallback Text Input (sticky bottom-0 + min-w-0 + shrink-0 so it never clips at 360x740) */}
       <footer
-        className={`border-t px-4 py-3 ${
+        className={`sticky bottom-0 z-10 border-t px-4 py-2.5 ${
           !micSupported || errorMsg
             ? "border-[#F2A93B] bg-[#FFF8EC]"
             : "border-[#0F5C5A]/15 bg-white"
@@ -982,7 +982,7 @@ export default function CheckPage() {
             type="submit"
             disabled={isLoading || (!textInput.trim() && !imagePreview)}
             aria-label={copy.send}
-            className="h-[48px] shrink-0 rounded-2xl bg-[#0F5C5A] px-4 text-[16px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97] disabled:bg-[#0F5C5A]/30"
+            className="h-[48px] shrink-0 rounded-2xl bg-[#0F5C5A] px-4 text-[16px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97] disabled:bg-[#0F5C5A]/15 disabled:text-[#14231F]/65"
           >
             {copy.send}
           </button>

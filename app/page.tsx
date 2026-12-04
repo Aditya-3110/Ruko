@@ -102,13 +102,13 @@ export default function HomePage() {
   return (
     <main className="flex min-h-dvh flex-col justify-between overflow-x-hidden bg-[#FFF8EC]">
       {/* Teal Curved Header */}
-      <header className="rounded-b-[28px] bg-[#0F5C5A] px-4 pt-4 pb-5 text-[#FFF8EC] shadow-sm">
+      <header className="rounded-b-[24px] bg-[#0F5C5A] px-3.5 pt-3.5 pb-4 text-[#FFF8EC] shadow-sm">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2">
             <div className="shrink-0 rounded-2xl border border-[#FFF7E8]/25 p-0.5">
-              <Logo className="h-10 w-10" />
+              <Logo className="h-9 w-9" />
             </div>
-            <h1 className="truncate text-[28px] font-extrabold leading-none tracking-tight text-[#FFF8EC]">
+            <h1 className="shrink-0 text-[26px] font-extrabold leading-none tracking-tight text-[#FFF8EC]">
               {copy.brand}
             </h1>
           </div>
@@ -116,7 +116,7 @@ export default function HomePage() {
           <div
             role="group"
             aria-label="Choose language"
-            className="inline-flex shrink-0 rounded-full bg-[#14231F]/25 p-1"
+            className="inline-flex shrink-0 rounded-full bg-[#14231F]/25 p-0.5"
           >
             {LANGUAGE_LABELS.map((item) => {
               const active = language === item.id;
@@ -125,7 +125,7 @@ export default function HomePage() {
                   key={item.id}
                   type="button"
                   onClick={() => handleLanguageSelect(item.id)}
-                  className={`min-h-[34px] rounded-full px-2.5 text-[13px] font-bold transition-all duration-150 ${
+                  className={`min-h-[32px] rounded-full px-2 text-[12px] font-bold transition-all duration-150 ${
                     active
                       ? "bg-[#F2A93B] text-[#14231F]"
                       : "text-[#FFF8EC]/90 hover:text-white"
@@ -138,25 +138,25 @@ export default function HomePage() {
           </div>
         </div>
 
-        <p className="mt-2.5 text-[17px] font-medium leading-snug text-[#FFF8EC]/90">
+        <p className="mt-2 text-[16px] font-medium leading-snug text-[#FFF8EC]/90">
           {copy.tagline}
         </p>
       </header>
 
-      {/* Main Actions (fits cleanly in 390x844 without scrolling) */}
+      {/* Main Actions (fits cleanly in 360x740 and 390x844 without scrolling) */}
       <nav
         aria-label="Main actions"
-        className="flex flex-1 flex-col justify-center gap-3.5 px-4 py-4"
+        className="flex flex-1 flex-col justify-center gap-3 px-4 py-3"
       >
         {/* Big Teal Hero Card with Large Marigold Round Mic */}
         <Link
           href="/check"
-          className="group flex w-full flex-col items-center justify-center rounded-3xl bg-[#0F5C5A] px-5 py-6 text-center text-[#FFF8EC] shadow-[0_6px_20px_rgba(15,92,90,0.22)] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2A93B]"
+          className="group flex w-full flex-col items-center justify-center rounded-3xl bg-[#0F5C5A] px-4 py-5 text-center text-[#FFF8EC] shadow-[0_6px_20px_rgba(15,92,90,0.22)] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2A93B]"
         >
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#F2A93B] text-[#14231F] shadow-md transition-transform duration-150 group-hover:scale-105">
+          <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-[#F2A93B] text-[#14231F] shadow-md transition-transform duration-150 group-hover:scale-105">
             <svg
-              width="36"
-              height="36"
+              width="34"
+              height="34"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -170,10 +170,10 @@ export default function HomePage() {
               <line x1="12" x2="12" y1="19" y2="22" />
             </svg>
           </div>
-          <span className="mt-3.5 block text-[25px] font-extrabold leading-tight">
+          <span className="mt-3 block text-[23px] font-extrabold leading-tight">
             {copy.checkTitle}
           </span>
-          <span className="mt-1 block text-[17px] font-medium text-[#FFF8EC]/85">
+          <span className="mt-0.5 block text-[16px] font-medium text-[#FFF8EC]/85">
             {copy.checkSub}
           </span>
         </Link>
@@ -182,20 +182,20 @@ export default function HomePage() {
         <button
           type="button"
           onClick={handleEmergencyTap}
-          className="flex w-full items-center justify-between gap-3 rounded-3xl bg-[#B3261E] px-5 py-4.5 text-left text-white shadow-[0_4px_14px_rgba(179,38,30,0.25)] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14231F]"
+          className="flex w-full items-center justify-between gap-3 rounded-3xl bg-[#B3261E] px-4 py-3.5 text-left text-white shadow-[0_4px_14px_rgba(179,38,30,0.25)] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#14231F]"
         >
           <div className="min-w-0">
-            <span className="block text-[23px] font-extrabold leading-tight">
+            <span className="block text-[21px] font-extrabold leading-tight">
               {copy.scamTitle}
             </span>
-            <span className="mt-0.5 block text-[16px] font-medium text-white/90">
+            <span className="mt-0.5 block text-[15px] font-medium text-white/90">
               {copy.scamSub}
             </span>
           </div>
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white">
             <svg
-              width="24"
-              height="24"
+              width="22"
+              height="22"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -212,9 +212,9 @@ export default function HomePage() {
         {/* Slim Outlined Row: Practice Saying No */}
         <Link
           href="/drill"
-          className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-[#0F5C5A] bg-white px-5 py-3 text-[#14231F] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C5A]"
+          className="flex min-h-[50px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-[#0F5C5A] bg-white px-4 py-2.5 text-[#14231F] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C5A]"
         >
-          <span className="text-[19px] font-bold text-[#0F5C5A]">
+          <span className="text-[18px] font-bold text-[#0F5C5A]">
             {copy.drillTitle}
           </span>
           <svg
@@ -235,10 +235,10 @@ export default function HomePage() {
       </nav>
 
       {/* Fixed Bottom Bar: Call 1930 */}
-      <footer className="border-t border-[#0F5C5A]/15 bg-[#FFF8EC] px-4 py-3">
+      <footer className="sticky bottom-0 border-t border-[#0F5C5A]/15 bg-[#FFF8EC] px-4 py-2.5">
         <a
           href="tel:1930"
-          className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#14231F] px-4 text-center text-[18px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#14231F] px-4 text-center text-[17px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97]"
         >
           <svg
             width="20"
