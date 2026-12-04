@@ -9,10 +9,33 @@ import type {
 
 const GEMINI_PRIMARY_MODEL = "gemini-2.5-flash";
 const GEMINI_FALLBACK_MODEL = "gemini-2.5-flash-lite";
-const GEMINI_TIMEOUT_MS = 8000;
+const PRIMARY_TIMEOUT_MS = 5000;
+const FALLBACK_TIMEOUT_MS = 3000;
 
 function getGeminiUrl(model: string): string {
   return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+}
+
+async function fetchGeminiWithTimeout(
+  model: string,
+  apiKey: string,
+  payload: unknown,
+  timeoutMs: number
+): Promise<Response | null> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(`${getGeminiUrl(model)}?key=${apiKey}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 function buildNotSureFallback(language: Language): CheckResponse {
@@ -112,24 +135,22 @@ STRICT SAFETY RULES:
 }
 
 export async function POST(req: NextRequest) {
+  let language: Language = "hi";
   try {
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "Server configuration error: missing GEMINI_API_KEY." },
-        { status: 500 }
-      );
-    }
-
     const body = (await req.json()) as Partial<CheckRequest>;
     const transcript = (body.transcript ?? "").trim();
     const history = Array.isArray(body.history) ? body.history : [];
-    const language: Language =
+    language =
       body.language === "hi" ||
       body.language === "hinglish" ||
       body.language === "mr"
         ? body.language
         : "en";
+
+    if (!apiKey) {
+      return NextResponse.json(buildNotSureFallback(language));
+    }
     const followUpCount =
       typeof body.followUpCount === "number" ? body.followUpCount : 0;
 
@@ -206,39 +227,23 @@ export async function POST(req: NextRequest) {
       },
     };
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
+    let geminiRes = await fetchGeminiWithTimeout(
+      GEMINI_PRIMARY_MODEL,
+      apiKey,
+      geminiPayload,
+      PRIMARY_TIMEOUT_MS
+    );
 
-    let geminiRes: Response;
-    try {
-      geminiRes = await fetch(
-        `${getGeminiUrl(GEMINI_PRIMARY_MODEL)}?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: controller.signal,
-          body: JSON.stringify(geminiPayload),
-        }
+    if (!geminiRes || !geminiRes.ok) {
+      geminiRes = await fetchGeminiWithTimeout(
+        GEMINI_FALLBACK_MODEL,
+        apiKey,
+        geminiPayload,
+        FALLBACK_TIMEOUT_MS
       );
-
-      if (!geminiRes.ok) {
-        geminiRes = await fetch(
-          `${getGeminiUrl(GEMINI_FALLBACK_MODEL)}?key=${apiKey}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: controller.signal,
-            body: JSON.stringify(geminiPayload),
-          }
-        );
-      }
-    } finally {
-      clearTimeout(timeoutId);
     }
 
-    if (!geminiRes.ok) {
-      const errText = await geminiRes.text();
-      console.error("Gemini API error:", geminiRes.status, errText);
+    if (!geminiRes || !geminiRes.ok) {
       return NextResponse.json(buildNotSureFallback(language));
     }
 
@@ -283,6 +288,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(safeResponse);
   } catch (error) {
     console.error("POST /api/check error:", error);
-    return NextResponse.json(buildNotSureFallback("en"));
+    return NextResponse.json(buildNotSureFallback(language));
   }
 }

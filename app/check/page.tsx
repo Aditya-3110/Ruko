@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { matchesLostMoneyEmergency } from "@/lib/safety";
 import {
   createSpeechRecognition,
+  getStoredLanguage,
   initVoices,
   isSpeechRecognitionSupported,
+  setStoredLanguage,
   speakText,
   stopSpeaking,
   unlockSpeechSynthesis,
@@ -18,21 +21,6 @@ import type {
   Language,
   Verdict,
 } from "@/lib/types";
-
-const LOST_MONEY_PATTERNS: RegExp[] = [
-  /\b(i\s+)?(already\s+)?(sent|paid|transferred|lost|gave)\s+(the\s+)?(money|amount|cash|rs|rupees|inr)\b/i,
-  /\bmoney\s+(is\s+)?(gone|deducted|debited|lost|stolen)\b/i,
-  /\bi\s+got\s+scammed\b/i,
-  /\bpaise\s+(bhej\s+diye|de\s+diye|kat\s+gaye|chale\s+gaye|loot\s+gaye)\b/i,
-  /\bpaisa\s+(bhej\s+diya|kat\s+gaya|chala\s+gaya)\b/i,
-  /पैसे\s*(भेज\s*दिए|दे\s*दिए|कट\s*गए|चले\s*गए|पाठवले|गेले|कापले)/,
-  /मेरे\s*साथ\s*फ्रॉड\s*हो\s*गया/,
-  /माझी\s*फसवणूक\s*झाली/,
-];
-
-function matchesLostMoneyEmergency(text: string): boolean {
-  return LOST_MONEY_PATTERNS.some((pattern) => pattern.test(text));
-}
 
 function getEmergencyWarning(language: Language): CheckResponse {
   if (language === "mr") {
@@ -241,11 +229,22 @@ export default function CheckPage() {
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const latestTranscriptRef = useRef("");
+  const recognitionAbortedRef = useRef(false);
+  const recognitionSubmittedRef = useRef(false);
+  const submitCheckRef = useRef<
+    (
+      inputText: string,
+      imgBase64?: string | null,
+      imgMime?: string
+    ) => Promise<void>
+  >(async () => {});
 
   useEffect(() => {
     initVoices();
     setMicSupported(isSpeechRecognitionSupported());
+    setLanguage(getStoredLanguage("hi"));
     return () => {
+      recognitionAbortedRef.current = true;
       stopSpeaking();
       recognitionRef.current?.abort();
     };
@@ -337,18 +336,16 @@ export default function CheckPage() {
     }
   }
 
+  submitCheckRef.current = submitCheck;
+
   function handleMicToggle() {
     unlockSpeechSynthesis();
     stopSpeaking();
     setErrorMsg(null);
 
     if (isListening) {
+      // Only call stop() and let onEnd submit exactly once
       recognitionRef.current?.stop();
-      setIsListening(false);
-      const finalSpoken = latestTranscriptRef.current.trim();
-      if (finalSpoken) {
-        void submitCheck(finalSpoken, imagePreview, imageMimeType);
-      }
       return;
     }
 
@@ -360,6 +357,8 @@ export default function CheckPage() {
     }
 
     latestTranscriptRef.current = "";
+    recognitionAbortedRef.current = false;
+    recognitionSubmittedRef.current = false;
     setTranscript("");
 
     const recognition = createSpeechRecognition(language, {
@@ -368,6 +367,7 @@ export default function CheckPage() {
         setTranscript(text);
       },
       onError: () => {
+        recognitionAbortedRef.current = true;
         setIsListening(false);
         const micErr = getMicErrorSpeech(language);
         setErrorMsg(micErr);
@@ -375,6 +375,14 @@ export default function CheckPage() {
       },
       onEnd: () => {
         setIsListening(false);
+        if (recognitionAbortedRef.current || recognitionSubmittedRef.current) {
+          return;
+        }
+        const finalSpoken = latestTranscriptRef.current.trim();
+        if (finalSpoken) {
+          recognitionSubmittedRef.current = true;
+          void submitCheckRef.current(finalSpoken, imagePreview, imageMimeType);
+        }
       },
     });
 
@@ -417,6 +425,7 @@ export default function CheckPage() {
 
   function handleReset() {
     unlockSpeechSynthesis();
+    recognitionAbortedRef.current = true;
     stopSpeaking();
     recognitionRef.current?.abort();
     setIsListening(false);
@@ -449,7 +458,11 @@ export default function CheckPage() {
       <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F7F8FA] px-4 py-3">
         <Link
           href="/"
-          onClick={() => stopSpeaking()}
+          onClick={() => {
+            recognitionAbortedRef.current = true;
+            stopSpeaking();
+            recognitionRef.current?.abort();
+          }}
           aria-label="Back to home"
           className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 text-[16px] font-semibold text-[#0F172A] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
         >
@@ -483,6 +496,7 @@ export default function CheckPage() {
                 onClick={() => {
                   unlockSpeechSynthesis();
                   setLanguage(item.id);
+                  setStoredLanguage(item.id);
                 }}
                 className={`min-h-[38px] rounded-full px-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
                   active

@@ -11,8 +11,10 @@ import type {
 } from "@/lib/drill-types";
 import {
   createSpeechRecognition,
+  getStoredLanguage,
   initVoices,
   isSpeechRecognitionSupported,
+  setStoredLanguage,
   speakText,
   stopSpeaking,
   unlockSpeechSynthesis,
@@ -204,6 +206,7 @@ export default function DrillPage() {
 
   useEffect(() => {
     initVoices();
+    setLanguage(getStoredLanguage("hi"));
     return () => {
       stopSpeaking();
       recognitionRef.current?.abort();
@@ -444,6 +447,7 @@ export default function DrillPage() {
               onClick={() => {
                 stopSpeaking();
                 setLanguage(item.id);
+                setStoredLanguage(item.id);
               }}
               className={`rounded-xl px-3 py-1.5 text-sm font-bold transition-colors ${
                 language === item.id

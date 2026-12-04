@@ -6,6 +6,30 @@ let cachedVoices: SpeechSynthesisVoice[] = [];
 let voicesListenerAttached = false;
 let audioUnlocked = false;
 
+const LANGUAGE_STORAGE_KEY = "ruko_language";
+
+export function getStoredLanguage(defaultLang: Language = "hi"): Language {
+  if (typeof window === "undefined") return defaultLang;
+  try {
+    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (saved === "hi" || saved === "en" || saved === "hinglish") {
+      return saved;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return defaultLang;
+}
+
+export function setStoredLanguage(language: Language): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function getSpeechLocale(language: Language): "hi-IN" | "en-IN" | "mr-IN" {
   if (language === "en") return "en-IN";
   if (language === "mr") return "mr-IN";

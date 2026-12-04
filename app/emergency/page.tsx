@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   createSpeechRecognition,
+  getStoredLanguage,
   initVoices,
   isSpeechRecognitionSupported,
+  setStoredLanguage,
   speakText,
   stopSpeaking,
   unlockSpeechSynthesis,
@@ -208,6 +210,7 @@ export default function EmergencyPage() {
   useEffect(() => {
     initVoices();
     setMicSupported(isSpeechRecognitionSupported());
+    setLanguage(getStoredLanguage("hi"));
     const params = new URLSearchParams(window.location.search);
     if (params.get("spoken") === "1") {
       hasSpokenUrgentRef.current = true;
@@ -231,6 +234,7 @@ export default function EmergencyPage() {
     setIsListening(false);
     setMicError(null);
     setLanguage(nextLang);
+    setStoredLanguage(nextLang);
 
     if (phase === "urgent") {
       speakOut(URGENT_SPEECH[nextLang], nextLang);

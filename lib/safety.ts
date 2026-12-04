@@ -1,56 +1,93 @@
 import type { CheckResponse, Language } from "./types";
 
-const NEGATION_PATTERN =
-  /\b(do not|don't|dont|never|not|avoid|refuse|stop|mat|nahi|nahin|kabhi nahi|mana|na)\b|(?:^|[\s,।])(मत|नहीं|ना|न|कभी नहीं)(?=[\s,।]|$)/i;
+// Matches English/Hinglish negation directly governing a risky action (max 1 adverb between negation and verb)
+const ENGLISH_NEGATED_ACTION =
+  /\b(?:do\s+not|don't|dont|never|not|avoid|refuse|stop|mat|nahi|nahin|kabhi\s+nahi|na)\s+(?:[a-z]+\s+)?(?:share|send|give|tell|enter|type|provide|verify|confirm|read|install|download|open|use|transfer|move|deposit|pay|shift|batao|batayein|bhejo|bhejein|daalo|daalein|de|dein)\b/i;
 
-const SENSITIVE_REQUEST_PATTERNS: RegExp[] = [
+// Matches Hindi Devanagari negation directly before a risky verb (no \b for Devanagari)
+const HINDI_NEGATED_ACTION =
+  /(?:^|[\s,।])(?:न|ना|मत|नहीं|कभी\s+नहीं)\s+(?:\S+\s+)?(?:बताएं|बताओ|बताइए|भेजें|भेजो|दें|दीजिए|करें|डालें|खोलें|इंस्टॉल|डाउनलोड|ट्रांसफर|शेयर)/;
+
+const RISKY_ACTION_PATTERNS: RegExp[] = [
+  // English / Hinglish credential requests
   /\b(share|send|give|tell|enter|type|provide|verify|confirm|read out|batao|batayein|bhejo|bhejein|daalo|daalein)\b.{0,35}\b(otp|pin|cvv|password|passcode|mpin|upi pin|card number|account number|atm pin)\b/i,
-  /\b(otp|pin|cvv|password|mpin|upi pin|card number|account number)\b.{0,25}\b(batao|batayein|bhejo|bhejein|share|send|enter|daalo|बताएं|बताओ|भेजें|भेजो|डालें)\b/i,
+  /\b(otp|pin|cvv|password|mpin|upi pin|card number|account number)\b.{0,25}\b(batao|batayein|bhejo|bhejein|share|send|enter|daalo)\b/i,
+  // Devanagari credential requests (no \b)
+  /(?:ओटीपी|ओ\.टी\.पी\.|पिन|सीवीवी|पासवर्ड|कार्ड\s*नंबर|खाता\s*नंबर|OTP|PIN|CVV).{0,30}(?:बताएं|बताओ|बताइए|भेजें|भेजो|दें|दीजिए|डालें|शेयर\s*करें)/i,
+  /(?:बताएं|बताओ|भेजें|भेजो|डालें|शेयर\s*करें).{0,25}(?:ओटीपी|पिन|सीवीवी|पासवर्ड|कार्ड\s*नंबर|खाता\s*नंबर|OTP|PIN|CVV)/i,
+  // Screen-sharing / remote access / APK installs (English, Hinglish, Devanagari)
   /\b(install|download|open|use)\b.{0,35}\b(anydesk|teamviewer|quicksupport|rustdesk|screen[- ]?shar|remote access|apk)\b/i,
+  /(?:anydesk|teamviewer|quicksupport|rustdesk|ऐप|एपीके|स्क्रीन\s*शेयर).{0,30}(?:इंस्टॉल|डाउनलोड|खोलें|चलाएं)/i,
+  // Money transfer instructions (English, Hinglish, Devanagari)
   /\b(transfer|send|move|deposit|pay|shift)\b.{0,30}\b(money|amount|rupees|rs\.?|inr|funds|paise)\b/i,
+  /(?:पैसे|रुपये|रकम).{0,25}(?:ट्रांसफर|भेजें|भेजो|जमा\s*करें)/,
 ];
 
 function isSubClauseSafe(subClause: string): boolean {
   const trimmed = subClause.trim();
   if (!trimmed) return true;
 
-  let hasRiskyInstruction = false;
-  for (const pattern of SENSITIVE_REQUEST_PATTERNS) {
-    if (pattern.test(trimmed)) {
-      hasRiskyInstruction = true;
-      break;
-    }
-  }
-
+  const hasRiskyInstruction = RISKY_ACTION_PATTERNS.some((pattern) =>
+    pattern.test(trimmed)
+  );
   if (!hasRiskyInstruction) {
     return true;
   }
 
-  // Allow risky keywords ONLY when a negation directly governs the action in the same sub-clause
-  return NEGATION_PATTERN.test(trimmed);
+  return (
+    ENGLISH_NEGATED_ACTION.test(trimmed) || HINDI_NEGATED_ACTION.test(trimmed)
+  );
 }
 
 export function isTextSafe(text: string | null | undefined): boolean {
   if (!text) return true;
-  // Split on punctuation and conjunctions so a negation in one phrase
-  // cannot mask an unsafe instruction in the next phrase.
-  const subClauses = text.split(
-    /[.,;!?।\n]+|\b(?:but|lekin|and|aur)\b|(?:^|\s)(?:पर|लेकिन|और)(?=\s|$)/i
+  // Split on sentence punctuation, commas (when not part of a negated list), and conjunctions.
+  // First split on major clause boundaries and conjunctions.
+  const majorClauses = text.split(
+    /[.;!?।\n]+|\b(?:but|lekin|and|aur)\b|(?:^|\s)(?:पर|लेकिन|और)(?=\s|$)/i
   );
-  return subClauses.every(isSubClauseSafe);
+
+  for (const clause of majorClauses) {
+    const trimmed = clause.trim();
+    if (!trimmed) continue;
+
+    // If the clause starts with a negated risky verb (e.g. "Never share your OTP, PIN, or send money"),
+    // check the whole clause together so comma-separated parallel items stay governed by that negation.
+    if (
+      ENGLISH_NEGATED_ACTION.test(trimmed) ||
+      HINDI_NEGATED_ACTION.test(trimmed)
+    ) {
+      // Still split on commas if the first comma segment has NO risky keyword
+      // (e.g. "Do not worry, share your OTP" -> "Do not worry" is non-risky, so check "share your OTP" alone).
+      const commaParts = trimmed.split(",");
+      if (commaParts.length > 1) {
+        const firstPartHasRisky = RISKY_ACTION_PATTERNS.some((p) =>
+          p.test(commaParts[0])
+        );
+        if (!firstPartHasRisky) {
+          if (!commaParts.every(isSubClauseSafe)) {
+            return false;
+          }
+          continue;
+        }
+      }
+      if (!isSubClauseSafe(trimmed)) {
+        return false;
+      }
+      continue;
+    }
+
+    // Otherwise split on commas as well and validate each sub-clause
+    const subClauses = trimmed.split(",");
+    if (!subClauses.every(isSubClauseSafe)) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 function getSafeFallback(language: Language): CheckResponse {
-  if (language === "mr") {
-    return {
-      verdict: "need_help",
-      reason: "सुरक्षिततेसाठी आम्ही हा संदेश पुढे दाखवत नाही आहोत.",
-      nextStep: "कोणालाही OTP किंवा PIN देऊ नका आणि 1930 वर कॉल करा.",
-      followUpQuestion: null,
-      spokenReply:
-        "कृपया सावध राहा. कधीही कोणालाही तुमचा ओटीपी, पिन किंवा बँकेची माहिती देऊ नका. मदतीसाठी 1930 वर कॉल करा किंवा तुमच्या बँकेच्या अधिकृत नंबरवर बोला.",
-    };
-  }
   if (language === "hi") {
     return {
       verdict: "need_help",
@@ -94,8 +131,30 @@ export function filterCheckResponse(
 
   const allSafe = fieldsToCheck.every((field) => isTextSafe(field));
   if (!allSafe) {
-    return getSafeFallback(language);
+    const fallback = getSafeFallback(language);
+    if (response.verdict === "scam" || response.verdict === "emergency") {
+      return { ...fallback, verdict: response.verdict };
+    }
+    return fallback;
   }
 
   return response;
+}
+
+const LOST_MONEY_PATTERNS: RegExp[] = [
+  // English completed actions (paid, sent, transferred, lost, shared)
+  /\b(?:i|we)\s+(?:have\s+)?(?:already\s+)?(?:paid|sent|transferred|lost|gave|shared)\b.{0,35}\b(?:money|amount|cash|rs\.?|rupees|inr|otp|pin|cvv|password|courier|\d{2,})\b/i,
+  /\b(?:i|we)\s+(?:have\s+)?(?:already\s+)?paid\s+(?:a|the|to|for)?\s*[a-z0-9]/i,
+  /\bmoney\s+(?:is\s+|was\s+)?(?:gone|deducted|debited|lost|stolen)\b/i,
+  /\bi\s+got\s+scammed\b/i,
+  // Hinglish completed actions
+  /\b(?:maine|humne|main|mera|meri)?\s*(?:paise|paisa|otp|pin|amount)\s+(?:bhej\s+diye|bhej\s+diya|transfer\s+kar\s+diye|transfer\s+kar\s+diya|de\s+diye|de\s+diya|bata\s+diye|bata\s+diya|share\s+kar\s+diya|kat\s+gaye|kat\s+gaya|chale\s+gaye|chala\s+gaya|loot\s+gaye)\b/i,
+  // Hindi Devanagari completed actions (no \b)
+  /(?:मैंने|हमने)?\s*(?:पैसे|रुपये|ओटीपी|OTP|पिन|PIN)\s*(?:भेज\s*दिए|भेज\s*दिया|ट्रांसफर\s*कर\s*दिए|ट्रांसफर\s*कर\s*दिया|दे\s*दिए|दे\s*दिया|बता\s*दिए|बता\s*दिया|कट\s*गए|कट\s*गया|चले\s*गए|चला\s*गया)/,
+  /मेरे\s*साथ\s*फ्रॉड\s*हो\s*गया/,
+];
+
+export function matchesLostMoneyEmergency(text: string): boolean {
+  if (!text) return false;
+  return LOST_MONEY_PATTERNS.some((pattern) => pattern.test(text));
 }

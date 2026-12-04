@@ -2,17 +2,28 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { speakText, unlockSpeechSynthesis } from "@/lib/speech";
+import {
+  getStoredLanguage,
+  speakText,
+  unlockSpeechSynthesis,
+} from "@/lib/speech";
+import type { Language } from "@/lib/types";
 
-const URGENT_1930_SPEECH =
-  "घबराइए मत। सबसे पहले अभी 1930 पर कॉल करें और अपने बैंक के ऑफिशियल नंबर पर कॉल करके पेमेंट रुकवाएं।";
+const URGENT_1930_SPEECH: Record<"hi" | "en" | "hinglish", string> = {
+  hi: "घबराइए मत। सबसे पहले अभी 1930 पर कॉल करें और अपने बैंक के ऑफिशियल नंबर पर कॉल करके पेमेंट रुकवाएं।",
+  en: "Stay calm. First, call 1930 and your bank's official number right now to freeze the transaction.",
+  hinglish:
+    "Ghabraaiye mat. Sabse pehle abhi 1930 par call karein aur apne bank ke official number par call karke payment rukwaayein.",
+};
 
 export default function HomePage() {
   const router = useRouter();
 
   function handleEmergencyTap() {
+    const lang: Language = getStoredLanguage("hi");
+    const speechKey = lang === "en" || lang === "hinglish" ? lang : "hi";
     unlockSpeechSynthesis();
-    speakText(URGENT_1930_SPEECH, "hi");
+    speakText(URGENT_1930_SPEECH[speechKey], speechKey);
     router.push("/emergency?spoken=1");
   }
 
