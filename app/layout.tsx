@@ -1,5 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Ruko — Scam Protection | रुको",
@@ -19,9 +34,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-white text-slate-950 antialiased">
-        <div className="mx-auto flex min-h-screen w-full max-w-md flex-col bg-white">
+    <html
+      lang="en"
+      className={`${inter.variable} ${notoSansDevanagari.variable}`}
+    >
+      <body
+        className="min-h-dvh bg-[#F7F8FA] text-[#0F172A] antialiased"
+        style={{
+          fontFamily:
+            "var(--font-inter), var(--font-devanagari), system-ui, -apple-system, sans-serif",
+        }}
+      >
+        <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-[#F7F8FA] md:border-x md:border-[#E2E8F0]">
           {children}
         </div>
       </body>

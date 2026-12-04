@@ -85,53 +85,65 @@ function getMicErrorSpeech(language: Language): string {
 const VERDICT_STYLES: Record<
   Verdict,
   {
-    bg: string;
-    border: string;
+    accentBorder: string;
+    cardBg: string;
+    cardBorder: string;
     badgeBg: string;
+    badgeText: string;
+    badgeBorder: string;
     titleEn: string;
     titleHi: string;
-    icon: string;
   }
 > = {
   scam: {
-    bg: "bg-red-50",
-    border: "border-red-800",
-    badgeBg: "bg-red-700 text-white",
-    titleEn: "LIKELY A SCAM • STOP",
-    titleHi: "यह फ्रॉड लगता है • रुकें",
-    icon: "🚨",
+    accentBorder: "border-l-4 border-l-[#B91C1C]",
+    cardBg: "bg-white",
+    cardBorder: "border border-[#FECACA]",
+    badgeBg: "bg-[#FEF2F2]",
+    badgeText: "text-[#B91C1C]",
+    badgeBorder: "border-[#FECACA]",
+    titleEn: "LIKELY A SCAM",
+    titleHi: "यह फ्रॉड लगता है",
   },
   safe: {
-    bg: "bg-emerald-50",
-    border: "border-emerald-800",
-    badgeBg: "bg-emerald-700 text-white",
+    accentBorder: "border-l-4 border-l-[#15803D]",
+    cardBg: "bg-white",
+    cardBorder: "border border-[#BBF7D0]",
+    badgeBg: "bg-[#F0FDF4]",
+    badgeText: "text-[#15803D]",
+    badgeBorder: "border-[#BBF7D0]",
     titleEn: "LOOKS SAFE",
     titleHi: "यह सुरक्षित लगता है",
-    icon: "✅",
   },
   not_sure: {
-    bg: "bg-amber-50",
-    border: "border-amber-700",
-    badgeBg: "bg-amber-600 text-slate-950",
-    titleEn: "NOT SURE • BE CAREFUL",
-    titleHi: "पक्का नहीं • सावधान रहें",
-    icon: "⚠️",
+    accentBorder: "border-l-4 border-l-[#B45309]",
+    cardBg: "bg-white",
+    cardBorder: "border border-[#FDE68A]",
+    badgeBg: "bg-[#FFFBEB]",
+    badgeText: "text-[#B45309]",
+    badgeBorder: "border-[#FDE68A]",
+    titleEn: "NOT SURE · BE CAREFUL",
+    titleHi: "पक्का नहीं · सावधान रहें",
   },
   need_help: {
-    bg: "bg-blue-50",
-    border: "border-blue-800",
-    badgeBg: "bg-blue-700 text-white",
+    accentBorder: "border-l-4 border-l-[#1D4ED8]",
+    cardBg: "bg-white",
+    cardBorder: "border border-[#BFDBFE]",
+    badgeBg: "bg-[#EFF6FF]",
+    badgeText: "text-[#1D4ED8]",
+    badgeBorder: "border-[#BFDBFE]",
     titleEn: "OFFICIAL GUIDANCE",
     titleHi: "सही मदद और सलाह",
-    icon: "ℹ️",
   },
   emergency: {
-    bg: "bg-red-100",
-    border: "border-red-900",
-    badgeBg: "bg-red-800 text-white",
-    titleEn: "EMERGENCY • ACT NOW",
-    titleHi: "आपातकाल • तुरंत कॉल करें",
-    icon: "🆘",
+    accentBorder: "border-l-4 border-l-[#B91C1C]",
+    cardBg: "bg-[#FEF2F2]",
+    cardBorder: "border-2 border-[#FECACA]",
+    badgeBg: "bg-white",
+    badgeText: "text-[#B91C1C]",
+    badgeBorder: "border-[#FECACA]",
+    titleEn: "EMERGENCY · ACT NOW",
+    titleHi: "आपातकाल · तुरंत कॉल करें",
   },
 };
 
@@ -368,26 +380,35 @@ export default function CheckPage() {
   const verdictStyle = result ? VERDICT_STYLES[result.verdict] : null;
 
   return (
-    <main className="flex flex-1 flex-col justify-between px-4 py-5">
-      {/* Top Bar: Back + Language Toggle */}
-      <header className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
-          <Link
-            href="/"
-            onClick={() => stopSpeaking()}
-            className="inline-flex min-h-[54px] items-center rounded-2xl border-2 border-slate-900 bg-slate-100 px-4 text-xl font-bold text-slate-950 active:scale-[0.98]"
+    <main className="flex flex-1 flex-col justify-between">
+      {/* Sticky Minimal Top Bar */}
+      <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F7F8FA] px-4 py-3">
+        <Link
+          href="/"
+          onClick={() => stopSpeaking()}
+          aria-label="Back to home"
+          className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3 text-[16px] font-semibold text-[#0F172A] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            ← Back
-          </Link>
-          <span className="text-xl font-extrabold text-slate-900">
-            Ruko • जाँचें
-          </span>
-        </div>
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span>Back</span>
+        </Link>
 
         <div
           role="group"
           aria-label="Choose language"
-          className="grid grid-cols-3 gap-2 rounded-2xl border-2 border-slate-900 bg-slate-100 p-1.5"
+          className="inline-flex rounded-full border border-[#E2E8F0] bg-white p-1"
         >
           {LANGUAGE_LABELS.map((item) => {
             const active = language === item.id;
@@ -399,10 +420,10 @@ export default function CheckPage() {
                   unlockSpeechSynthesis();
                   setLanguage(item.id);
                 }}
-                className={`min-h-[52px] rounded-xl text-lg font-extrabold transition-colors ${
+                className={`min-h-[38px] rounded-full px-3 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
                   active
-                    ? "bg-slate-950 text-white shadow-sm"
-                    : "bg-transparent text-slate-900 hover:bg-slate-200"
+                    ? "bg-[#1D4ED8] text-white"
+                    : "bg-transparent text-[#475569] hover:text-[#0F172A]"
                 }`}
               >
                 {item.label}
@@ -412,46 +433,48 @@ export default function CheckPage() {
         </div>
       </header>
 
-      {/* Center Interactive Area */}
-      <section className="my-5 flex flex-1 flex-col justify-center gap-5">
-        {/* Error Banner with Calm Retry */}
+      {/* Center Stage */}
+      <section className="flex flex-1 flex-col justify-center gap-6 px-5 py-6">
+        {/* Error Card */}
         {errorMsg && (
           <div
             role="alert"
-            className="rounded-3xl border-4 border-amber-700 bg-amber-50 p-5 text-center"
+            className="rounded-2xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FFFBEB] p-5"
           >
-            <p className="text-xl font-bold text-slate-950">{errorMsg}</p>
+            <p className="text-[19px] font-semibold text-[#0F172A]">
+              {errorMsg}
+            </p>
             <button
               type="button"
               onClick={handleRetry}
-              className="mt-4 min-h-[64px] w-full rounded-2xl border-2 border-slate-950 bg-amber-400 px-6 text-xl font-extrabold text-slate-950 active:scale-[0.98]"
+              className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-xl border border-[#B45309] bg-white px-5 text-[18px] font-bold text-[#B45309] transition-transform active:scale-[0.98]"
             >
-              🔄 Retry / फिर से कोशिश करें
+              Retry / फिर से कोशिश करें
             </button>
           </div>
         )}
 
         {/* Loading State */}
         {isLoading && (
-          <div className="rounded-3xl border-4 border-slate-900 bg-slate-100 p-7 text-center">
-            <p className="text-2xl font-extrabold text-slate-950">
-              Checking... जाँच हो रही है...
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center">
+            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#E2E8F0] border-t-[#1D4ED8]" />
+            <p className="text-[22px] font-bold text-[#0F172A]">
+              Checking... जाँच हो रही है
             </p>
-            <p className="mt-2 text-lg font-medium text-slate-700">
+            <p className="mt-1 text-[17px] text-[#475569]">
               Please wait a moment / कृपया एक पल रुकें
             </p>
           </div>
         )}
 
-        {/* Result Verdict Card */}
+        {/* Verdict / Emergency Card */}
         {result && verdictStyle && !isLoading && (
           <div
-            className={`rounded-3xl border-4 ${verdictStyle.border} ${verdictStyle.bg} p-5 shadow-md`}
+            className={`rounded-2xl ${verdictStyle.cardBorder} ${verdictStyle.accentBorder} ${verdictStyle.cardBg} p-5`}
           >
             <div
-              className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-lg font-extrabold ${verdictStyle.badgeBg}`}
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[14px] font-bold tracking-wide ${verdictStyle.badgeBorder} ${verdictStyle.badgeBg} ${verdictStyle.badgeText}`}
             >
-              <span aria-hidden="true">{verdictStyle.icon}</span>
               <span>
                 {language === "hi"
                   ? verdictStyle.titleHi
@@ -459,48 +482,66 @@ export default function CheckPage() {
               </span>
             </div>
 
-            <p className="mt-4 text-2xl font-extrabold leading-snug text-slate-950">
+            <p className="mt-4 text-[22px] font-bold leading-snug text-[#0F172A]">
               {result.reason}
             </p>
 
-            <p className="mt-3 rounded-2xl border-2 border-slate-900/20 bg-white/80 p-4 text-xl font-bold text-slate-950">
-              👉 {result.nextStep}
-            </p>
+            <div className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F7F8FA] p-4">
+              <p className="text-[14px] font-semibold uppercase tracking-wide text-[#475569]">
+                Next Step / अगला कदम
+              </p>
+              <p className="mt-1 text-[19px] font-semibold text-[#0F172A]">
+                {result.nextStep}
+              </p>
+            </div>
 
             {result.followUpQuestion && (
-              <div className="mt-4 rounded-2xl border-2 border-slate-900 bg-white p-4">
-                <p className="text-base font-bold uppercase tracking-wide text-slate-600">
+              <div className="mt-4 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] p-4">
+                <p className="text-[14px] font-bold uppercase tracking-wide text-[#1D4ED8]">
                   Question ({followUpCount}/2)
                 </p>
-                <p className="mt-1 text-xl font-extrabold text-slate-950">
+                <p className="mt-1 text-[20px] font-bold text-[#0F172A]">
                   {result.followUpQuestion}
                 </p>
-                <p className="mt-1 text-base font-medium text-slate-700">
-                  Tap the mic below to answer / जवाब देने के लिए माइक दबाएँ
+                <p className="mt-1 text-[16px] text-[#475569]">
+                  Tap the mic below to answer / बोलकर जवाब दें
                 </p>
               </div>
             )}
 
-            {/* Emergency CTAs */}
+            {/* Emergency Override CTAs */}
             {result.verdict === "emergency" && (
               <div className="mt-5 flex flex-col gap-3">
                 <a
                   href="tel:1930"
-                  className="flex min-h-[76px] w-full items-center justify-center rounded-2xl border-4 border-red-950 bg-red-700 px-5 text-center text-2xl font-extrabold text-white shadow-md"
+                  className="flex min-h-[68px] w-full items-center justify-center gap-3 rounded-xl bg-[#B91C1C] px-5 text-center text-[21px] font-bold text-white transition-transform active:scale-[0.98]"
                 >
-                  📞 Call 1930 Now / 1930 कॉल करें
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>Call 1930</span>
                 </a>
                 <Link
                   href="/emergency"
-                  className="flex min-h-[76px] w-full items-center justify-center rounded-2xl border-4 border-red-950 bg-red-900 px-5 text-center text-2xl font-extrabold text-white shadow-md"
+                  className="flex min-h-[60px] w-full items-center justify-center rounded-xl border-2 border-[#B91C1C] bg-white px-5 text-center text-[19px] font-bold text-[#B91C1C] transition-transform active:scale-[0.98]"
                 >
-                  🚨 Open Emergency Help / मदद पेज खोलें
+                  Open Emergency Guide
                 </Link>
               </div>
             )}
 
-            {/* Repeat & Check Another */}
-            <div className="mt-5 grid grid-cols-1 gap-3">
+            {/* Listen Again & Check Another */}
+            <div className="mt-5 flex flex-col gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -510,68 +551,135 @@ export default function CheckPage() {
                     : result.spokenReply;
                   playSpokenReply(text, language);
                 }}
-                className="min-h-[68px] w-full rounded-2xl border-2 border-slate-950 bg-white px-5 text-xl font-extrabold text-slate-950 active:scale-[0.98]"
+                className="flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-xl border border-[#CBD5E1] bg-white px-5 text-[18px] font-bold text-[#0F172A] transition-transform active:scale-[0.98]"
               >
-                {isSpeaking
-                  ? "🔊 Speaking... / सुनें"
-                  : "🔊 Repeat / फिर से सुनें"}
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <span>
+                  {isSpeaking
+                    ? "Speaking... / सुन रहे हैं"
+                    : "Listen Again / फिर से सुनें"}
+                </span>
               </button>
 
               <button
                 type="button"
                 onClick={handleReset}
-                className="min-h-[68px] w-full rounded-2xl border-2 border-slate-950 bg-slate-900 px-5 text-xl font-extrabold text-white active:scale-[0.98]"
+                className="flex min-h-[58px] w-full items-center justify-center rounded-xl bg-[#0F172A] px-5 text-[18px] font-bold text-white transition-transform active:scale-[0.98]"
               >
-                🔄 Check Another / नया जाँचें
+                Check Another / नया जाँचें
               </button>
             </div>
           </div>
         )}
 
-        {/* Giant Mic Button (shown always unless emergency finalizes, or when answering follow-up) */}
+        {/* Voice Mic & Screenshot Controls */}
         {(!result || result.followUpQuestion !== null) && !isLoading && (
-          <div className="flex flex-col items-center gap-4">
-            <button
-              type="button"
-              onClick={handleMicToggle}
-              aria-pressed={isListening}
-              className={`flex min-h-[176px] w-full flex-col items-center justify-center rounded-3xl border-4 px-6 py-6 text-center shadow-lg transition-all active:scale-[0.98] ${
-                isListening
-                  ? "animate-pulse border-red-950 bg-red-600 text-white"
-                  : "border-emerald-950 bg-emerald-700 text-white hover:bg-emerald-800"
-              }`}
-            >
-              <span className="mb-2 text-5xl" aria-hidden="true">
-                {isListening ? "⏹️" : "🎤"}
-              </span>
-              <span className="text-2xl font-extrabold leading-snug">
-                {isListening
-                  ? "Listening... Tap to Stop"
-                  : result?.followUpQuestion
-                  ? "Tap to Answer by Voice"
-                  : "Tap to Speak"}
-              </span>
-              <span className="mt-1 text-xl font-bold leading-snug">
-                {isListening
-                  ? "सुन रहे हैं... रोकने के लिए दबाएँ"
-                  : result?.followUpQuestion
-                  ? "बोलकर जवाब दें"
-                  : "बोलने के लिए दबाएँ"}
-              </span>
-            </button>
+          <div className="flex flex-col items-center gap-6 py-2">
+            {/* Circular Tactile Mic Button */}
+            <div className="flex flex-col items-center">
+              <div className="relative flex items-center justify-center">
+                {isListening && (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="animate-mic-ripple pointer-events-none absolute h-[120px] w-[120px] rounded-full border-2 border-[#B91C1C]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="animate-mic-ripple-delayed pointer-events-none absolute h-[120px] w-[120px] rounded-full border-2 border-[#B91C1C]"
+                    />
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleMicToggle}
+                  aria-pressed={isListening}
+                  aria-label={
+                    isListening
+                      ? "Tap to Stop listening"
+                      : "Tap to Speak"
+                  }
+                  className={`relative z-10 flex h-[120px] w-[120px] items-center justify-center rounded-full border-4 transition-transform duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] ${
+                    isListening
+                      ? "border-[#991B1B] bg-[#B91C1C] text-white"
+                      : "border-[#166534] bg-[#15803D] text-white"
+                  }`}
+                >
+                  {isListening ? (
+                    <svg
+                      width="38"
+                      height="38"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <rect x="6" y="6" width="12" height="12" rx="2" />
+                    </svg>
+                  ) : (
+                    <svg
+                      width="42"
+                      height="42"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      <line x1="12" x2="12" y1="19" y2="22" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+
+              <div className="mt-4 text-center">
+                <p className="text-[21px] font-bold text-[#0F172A]">
+                  {isListening
+                    ? "Tap to Stop"
+                    : result?.followUpQuestion
+                    ? "Tap to Answer"
+                    : "Tap to Speak"}
+                </p>
+                <p className="text-[19px] font-medium text-[#475569]">
+                  {isListening
+                    ? "रोकने के लिए दबाएं"
+                    : result?.followUpQuestion
+                    ? "जवाब देने के लिए दबाएं"
+                    : "बोलने के लिए दबाएं"}
+                </p>
+              </div>
+            </div>
 
             {transcript && (
-              <div className="w-full rounded-2xl border-2 border-slate-400 bg-slate-50 p-4">
-                <p className="text-base font-bold text-slate-600">
-                  You said / आपने कहा:
+              <div className="w-full rounded-2xl border border-[#E2E8F0] bg-white p-4">
+                <p className="text-[14px] font-semibold uppercase tracking-wide text-[#475569]">
+                  You said / आपने कहा
                 </p>
-                <p className="mt-1 text-xl font-semibold text-slate-950">
+                <p className="mt-1 text-[19px] font-medium text-[#0F172A]">
                   {transcript}
                 </p>
               </div>
             )}
 
-            {/* Upload Screenshot Button */}
+            {/* Secondary Outlined Upload Screenshot Button */}
             <input
               ref={fileInputRef}
               type="file"
@@ -586,9 +694,23 @@ export default function CheckPage() {
                 unlockSpeechSynthesis();
                 fileInputRef.current?.click();
               }}
-              className="flex min-h-[76px] w-full items-center justify-center gap-3 rounded-2xl border-4 border-slate-900 bg-amber-300 px-5 text-center text-xl font-extrabold text-slate-950 shadow-sm active:scale-[0.98] hover:bg-amber-400"
+              className="flex min-h-[64px] w-full items-center justify-center gap-3 rounded-2xl border border-[#CBD5E1] bg-white px-5 text-center text-[19px] font-semibold text-[#0F172A] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
             >
-              <span aria-hidden="true">📷</span>
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="text-[#475569]"
+              >
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
               <span>Upload Screenshot / फोटो भेजें</span>
             </button>
           </div>
@@ -596,14 +718,14 @@ export default function CheckPage() {
       </section>
 
       {/* Subtle Fallback Text Input */}
-      <footer className="border-t-2 border-slate-200 pt-4">
+      <footer className="border-t border-[#E2E8F0] bg-[#F7F8FA] px-4 py-3">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             unlockSpeechSynthesis();
             void submitCheck(textInput, imagePreview, imageMimeType);
           }}
-          className="flex gap-2"
+          className="flex items-center gap-2"
         >
           <input
             type="text"
@@ -611,14 +733,15 @@ export default function CheckPage() {
             onChange={(e) => setTextInput(e.target.value)}
             placeholder="Or type message here / यहाँ लिखें..."
             aria-label="Type message or link to check"
-            className="min-h-[56px] flex-1 rounded-2xl border-2 border-slate-400 bg-white px-4 text-lg font-medium text-slate-950 placeholder:text-slate-500 focus:border-slate-950 focus:outline-none"
+            className="min-h-[48px] flex-1 rounded-xl border border-[#CBD5E1] bg-white px-4 text-[17px] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
           />
           <button
             type="submit"
             disabled={isLoading || (!textInput.trim() && !imagePreview)}
-            className="min-h-[56px] rounded-2xl border-2 border-slate-950 bg-slate-900 px-5 text-lg font-extrabold text-white disabled:opacity-40"
+            aria-label="Send message"
+            className="flex h-[48px] min-w-[48px] items-center justify-center rounded-xl bg-[#1D4ED8] px-4 text-[16px] font-semibold text-white transition-transform active:scale-[0.98] disabled:bg-[#CBD5E1] disabled:text-[#64748B]"
           >
-            Check
+            Send
           </button>
         </form>
       </footer>
