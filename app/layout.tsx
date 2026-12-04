@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Devanagari } from "next/font/google";
+import { Mukta } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+const mukta = Mukta({
+  subsets: ["latin", "devanagari"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const notoSansDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-devanagari",
+  variable: "--font-mukta",
   display: "swap",
 });
 
@@ -34,18 +27,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${notoSansDevanagari.variable}`}
-    >
+    <html lang="en" className={mukta.variable}>
       <body
-        className="min-h-dvh bg-[#F7F8FA] text-[#0F172A] antialiased"
+        className="min-h-dvh overflow-x-hidden bg-[#FFF8EC] text-[#14231F] antialiased"
         style={{
-          fontFamily:
-            "var(--font-inter), var(--font-devanagari), system-ui, -apple-system, sans-serif",
+          fontFamily: "var(--font-mukta), system-ui, -apple-system, sans-serif",
         }}
       >
-        <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-[#F7F8FA] md:border-x md:border-[#E2E8F0]">
+        <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col overflow-x-hidden bg-[#FFF8EC] md:border-x md:border-[#0F5C5A]/15">
           {children}
         </div>
       </body>

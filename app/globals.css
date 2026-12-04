@@ -3,10 +3,11 @@
 @layer base {
   html,
   body {
-    background-color: #f3f4f6;
-    color: #0f172a;
+    background-color: #fff8ec;
+    color: #14231f;
     font-size: 20px;
-    line-height: 1.5;
+    line-height: 1.45;
+    overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
 

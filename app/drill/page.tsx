@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/Logo";
 import type {
   DrillDebrief,
   DrillHistoryEntry,
@@ -424,42 +425,49 @@ export default function DrillPage() {
     .find((h) => h.role === "caller")?.text;
 
   return (
-    <main className="flex flex-1 flex-col px-4 py-5">
-      {/* Top Bar */}
-      <div className="flex items-center justify-between gap-2">
-        <Link
-          href="/"
-          onClick={() => stopSpeaking()}
-          className="inline-flex min-h-[48px] items-center rounded-2xl border-2 border-slate-900 bg-slate-100 px-4 text-lg font-bold text-slate-950"
-        >
-          {ui.back}
-        </Link>
-
-        <div
-          role="group"
-          aria-label="Language"
-          className="inline-flex rounded-2xl border-2 border-slate-900 bg-slate-100 p-1"
-        >
-          {LANGUAGE_LABELS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                stopSpeaking();
-                setLanguage(item.id);
-                setStoredLanguage(item.id);
-              }}
-              className={`rounded-xl px-3 py-1.5 text-sm font-bold transition-colors ${
-                language === item.id
-                  ? "bg-slate-950 text-white"
-                  : "text-slate-800 hover:bg-slate-200"
-              }`}
+    <main className="flex flex-1 flex-col overflow-x-hidden bg-[#FFF8EC]">
+      {/* Teal Header */}
+      <header className="sticky top-0 z-10 rounded-b-[24px] bg-[#0F5C5A] px-3 py-3 text-[#FFF8EC] shadow-sm">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <Link
+              href="/"
+              onClick={() => stopSpeaking()}
+              className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-white/15 px-2.5 text-[15px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97]"
             >
-              {item.label}
-            </button>
-          ))}
+              <span>{ui.back}</span>
+            </Link>
+            <Logo className="h-8 w-8 shrink-0 rounded-lg border border-[#FFF7E8]/25" />
+          </div>
+
+          <div
+            role="group"
+            aria-label="Language"
+            className="inline-flex shrink-0 rounded-full bg-[#14231F]/25 p-1"
+          >
+            {LANGUAGE_LABELS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  stopSpeaking();
+                  setLanguage(item.id);
+                  setStoredLanguage(item.id);
+                }}
+                className={`min-h-[34px] rounded-full px-2.5 text-[13px] font-bold transition-all duration-150 ${
+                  language === item.id
+                    ? "bg-[#F2A93B] text-[#14231F]"
+                    : "text-[#FFF8EC]/90 hover:text-white"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </header>
+
+      <div className="flex flex-1 flex-col px-4 py-5">
 
       {/* Screen 1: Scenario Picker */}
       {!activeScenario && (
@@ -646,12 +654,12 @@ export default function DrillPage() {
                 value={typedInput}
                 onChange={(e) => setTypedInput(e.target.value)}
                 placeholder={ui.typePlaceholder}
-                className="min-h-[50px] flex-1 rounded-2xl border-2 border-slate-400 bg-white px-4 text-base font-medium text-slate-950"
+                className="min-h-[50px] min-w-0 flex-1 rounded-2xl border border-[#0F5C5A]/30 bg-white px-4 text-base font-medium text-[#14231F] focus:border-[#0F5C5A] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={isLoading || !typedInput.trim()}
-                className="min-h-[50px] rounded-2xl bg-slate-900 px-5 text-base font-extrabold text-white disabled:opacity-40"
+                className="min-h-[50px] shrink-0 rounded-2xl bg-[#0F5C5A] px-5 text-base font-extrabold text-[#FFF8EC] disabled:opacity-40"
               >
                 {ui.sendTyped}
               </button>
@@ -765,6 +773,7 @@ export default function DrillPage() {
           </div>
         </section>
       )}
+      </div>
     </main>
   );
 }

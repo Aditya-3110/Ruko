@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/Logo";
 import { matchesLostMoneyEmergency } from "@/lib/safety";
 import {
   createSpeechRecognition,
@@ -26,7 +27,8 @@ function getEmergencyWarning(language: Language): CheckResponse {
   if (language === "mr") {
     return {
       verdict: "emergency",
-      reason: "तुम्ही सांगितले की पैसे आधीच पाठवले गेले आहेत किंवा कापले गेले आहेत.",
+      reason:
+        "तुम्ही सांगितले की पैसे आधीच पाठवले गेले आहेत किंवा कापले गेले आहेत.",
       nextStep: "आत्ताच 1930 आणि तुमच्या बँकेला कॉल करा.",
       followUpQuestion: null,
       spokenReply:
@@ -62,9 +64,6 @@ function getEmergencyWarning(language: Language): CheckResponse {
 }
 
 function getCalmErrorSpeech(language: Language): string {
-  if (language === "mr") {
-    return "माफ करा, काहीतरी तांत्रिक अडचण आली. कृपया पुन्हा प्रयत्न करा.";
-  }
   if (language === "hi") {
     return "माफ़ कीजिए, कुछ समस्या आ गई। कृपया फिर से कोशिश करें।";
   }
@@ -75,9 +74,6 @@ function getCalmErrorSpeech(language: Language): string {
 }
 
 function getMicErrorSpeech(language: Language): string {
-  if (language === "mr") {
-    return "माइक सुरू होऊ शकला नाही. तुम्ही खाली लिहून किंवा फोटो पाठवून तपासू शकता.";
-  }
   if (language === "hi") {
     return "माइक काम नहीं कर रहा है। आप नीचे लिखकर या फोटो भेजकर जाँच सकते हैं।";
   }
@@ -98,57 +94,63 @@ const VERDICT_STYLES: Record<
     badgeBorder: string;
     titleEn: string;
     titleHi: string;
+    titleHinglish: string;
   }
 > = {
   scam: {
-    accentBorder: "border-l-4 border-l-[#B91C1C]",
+    accentBorder: "border-l-4 border-l-[#B3261E]",
     cardBg: "bg-white",
     cardBorder: "border border-[#FECACA]",
     badgeBg: "bg-[#FEF2F2]",
-    badgeText: "text-[#B91C1C]",
+    badgeText: "text-[#B3261E]",
     badgeBorder: "border-[#FECACA]",
     titleEn: "LIKELY A SCAM",
     titleHi: "यह फ्रॉड लगता है",
+    titleHinglish: "YEH SCAM LAGTA HAI",
   },
   safe: {
-    accentBorder: "border-l-4 border-l-[#15803D]",
+    accentBorder: "border-l-4 border-l-[#0F5C5A]",
     cardBg: "bg-white",
-    cardBorder: "border border-[#BBF7D0]",
-    badgeBg: "bg-[#F0FDF4]",
-    badgeText: "text-[#15803D]",
-    badgeBorder: "border-[#BBF7D0]",
+    cardBorder: "border border-[#0F5C5A]/25",
+    badgeBg: "bg-[#0F5C5A]/10",
+    badgeText: "text-[#0F5C5A]",
+    badgeBorder: "border-[#0F5C5A]/25",
     titleEn: "LOOKS SAFE",
     titleHi: "यह सुरक्षित लगता है",
+    titleHinglish: "SAFE LAGTA HAI",
   },
   not_sure: {
-    accentBorder: "border-l-4 border-l-[#B45309]",
+    accentBorder: "border-l-4 border-l-[#F2A93B]",
     cardBg: "bg-white",
-    cardBorder: "border border-[#FDE68A]",
-    badgeBg: "bg-[#FFFBEB]",
-    badgeText: "text-[#B45309]",
-    badgeBorder: "border-[#FDE68A]",
+    cardBorder: "border border-[#F2A93B]/50",
+    badgeBg: "bg-[#FFF8EC]",
+    badgeText: "text-[#9A5B00]",
+    badgeBorder: "border-[#F2A93B]/60",
     titleEn: "NOT SURE · BE CAREFUL",
     titleHi: "पक्का नहीं · सावधान रहें",
+    titleHinglish: "PAKKA NAHI · SAVDHAAN RAHEIN",
   },
   need_help: {
-    accentBorder: "border-l-4 border-l-[#1D4ED8]",
+    accentBorder: "border-l-4 border-l-[#0F5C5A]",
     cardBg: "bg-white",
-    cardBorder: "border border-[#BFDBFE]",
-    badgeBg: "bg-[#EFF6FF]",
-    badgeText: "text-[#1D4ED8]",
-    badgeBorder: "border-[#BFDBFE]",
+    cardBorder: "border border-[#0F5C5A]/25",
+    badgeBg: "bg-[#0F5C5A]/10",
+    badgeText: "text-[#0F5C5A]",
+    badgeBorder: "border-[#0F5C5A]/25",
     titleEn: "OFFICIAL GUIDANCE",
     titleHi: "सही मदद और सलाह",
+    titleHinglish: "SAHI MADAD",
   },
   emergency: {
-    accentBorder: "border-l-4 border-l-[#B91C1C]",
+    accentBorder: "border-l-4 border-l-[#B3261E]",
     cardBg: "bg-[#FEF2F2]",
     cardBorder: "border-2 border-[#FECACA]",
     badgeBg: "bg-white",
-    badgeText: "text-[#B91C1C]",
+    badgeText: "text-[#B3261E]",
     badgeBorder: "border-[#FECACA]",
     titleEn: "EMERGENCY · ACT NOW",
     titleHi: "आपातकाल · तुरंत कॉल करें",
+    titleHinglish: "EMERGENCY · ABHI CALL KAREIN",
   },
 };
 
@@ -157,6 +159,115 @@ const LANGUAGE_LABELS: Array<{ id: Language; label: string }> = [
   { id: "en", label: "English" },
   { id: "hinglish", label: "Hinglish" },
 ];
+
+const CHECK_COPY: Record<
+  "hi" | "en" | "hinglish",
+  {
+    back: string;
+    tapToSpeak: string;
+    tapToStop: string;
+    tapToAnswer: string;
+    uploadScreenshot: string;
+    examplesHeading: string;
+    examples: string[];
+    checkingTitle: string;
+    checkingSub: string;
+    nextStepLabel: string;
+    answerPrompt: string;
+    listenAgain: string;
+    speaking: string;
+    checkAnother: string;
+    call1930: string;
+    openEmergency: string;
+    retry: string;
+    youSaid: string;
+    typePlaceholder: string;
+    send: string;
+    fallbackLabel: string;
+  }
+> = {
+  hi: {
+    back: "वापस",
+    tapToSpeak: "बोलने के लिए दबाएँ",
+    tapToStop: "रोकने के लिए दबाएँ",
+    tapToAnswer: "बोलकर जवाब दें",
+    uploadScreenshot: "स्क्रीनशॉट भेजें",
+    examplesHeading: "उदाहरण — आप ऐसे पूछ सकते हैं:",
+    examples: [
+      "“बैंक से कॉल आया है, OTP माँग रहे हैं।”",
+      "“बिजली बिल का लिंक आया है, क्या खोलूँ?”",
+      "“कूरियर वाला 5 रुपये भेजने को बोल रहा है।”",
+    ],
+    checkingTitle: "जाँच हो रही है...",
+    checkingSub: "कृपया एक पल रुकें",
+    nextStepLabel: "अगला कदम",
+    answerPrompt: "जवाब देने के लिए नीचे माइक दबाएँ",
+    listenAgain: "फिर से सुनें",
+    speaking: "सुन रहे हैं...",
+    checkAnother: "नया जाँचें",
+    call1930: "1930 पर कॉल करें",
+    openEmergency: "आपातकाल मदद खोलें",
+    retry: "फिर से कोशिश करें",
+    youSaid: "आपने कहा",
+    typePlaceholder: "यहाँ मैसेज या लिंक लिखें...",
+    send: "भेजें",
+    fallbackLabel: "माइक काम न करे तो यहाँ लिखकर जाँचें:",
+  },
+  en: {
+    back: "Back",
+    tapToSpeak: "Tap to Speak",
+    tapToStop: "Tap to Stop",
+    tapToAnswer: "Tap to Answer",
+    uploadScreenshot: "Upload Screenshot",
+    examplesHeading: "Try saying something like:",
+    examples: [
+      "“Someone from my bank is asking for my OTP.”",
+      "“I got an SMS link to update my KYC.”",
+      "“A courier caller asked me to pay ₹5.”",
+    ],
+    checkingTitle: "Checking message...",
+    checkingSub: "Please wait a moment",
+    nextStepLabel: "Next Step",
+    answerPrompt: "Tap the mic below to answer",
+    listenAgain: "Listen Again",
+    speaking: "Speaking...",
+    checkAnother: "Check Another",
+    call1930: "Call 1930",
+    openEmergency: "Open Emergency Guide",
+    retry: "Retry",
+    youSaid: "You said",
+    typePlaceholder: "Type or paste message here...",
+    send: "Send",
+    fallbackLabel: "Type or paste the message here to check:",
+  },
+  hinglish: {
+    back: "Vaapas",
+    tapToSpeak: "Bolne ke liye dabayein",
+    tapToStop: "Rokne ke liye dabayein",
+    tapToAnswer: "Bolkar jawaab dein",
+    uploadScreenshot: "Screenshot bhejein",
+    examplesHeading: "Aise pooch sakte hain:",
+    examples: [
+      "“Bank se call aaya hai, OTP maang rahe hain.”",
+      "“KYC update karne ka link aaya hai.”",
+      "“Courier wala ₹5 bhejne ko bol raha hai.”",
+    ],
+    checkingTitle: "Jaanch ho rahi hai...",
+    checkingSub: "Kripya ek pal rukein",
+    nextStepLabel: "Agla Kadam",
+    answerPrompt: "Jawaab dene ke liye neeche mic dabayein",
+    listenAgain: "Fir se sunein",
+    speaking: "Sun rahe hain...",
+    checkAnother: "Naya jaanchein",
+    call1930: "1930 par call karein",
+    openEmergency: "Emergency help kholein",
+    retry: "Fir se koshish karein",
+    youSaid: "Aapne kaha",
+    typePlaceholder: "Yahan message ya link likhein...",
+    send: "Bhejein",
+    fallbackLabel: "Mic kaam na kare to yahan likhein:",
+  },
+};
 
 async function resizeImageToJpeg(
   file: File,
@@ -272,7 +383,6 @@ export default function CheckPage() {
       mime: imgMime,
     });
 
-    // Fast local keyword check before API call for already-lost/sent money
     if (trimmed && matchesLostMoneyEmergency(trimmed)) {
       const emergencyRes = getEmergencyWarning(language);
       setResult(emergencyRes);
@@ -344,7 +454,6 @@ export default function CheckPage() {
     setErrorMsg(null);
 
     if (isListening) {
-      // Only call stop() and let onEnd submit exactly once
       recognitionRef.current?.stop();
       return;
     }
@@ -450,106 +559,114 @@ export default function CheckPage() {
     }
   }
 
+  const copyKey =
+    language === "en" || language === "hinglish" ? language : "hi";
+  const copy = CHECK_COPY[copyKey];
   const verdictStyle = result ? VERDICT_STYLES[result.verdict] : null;
 
   return (
-    <main className="flex flex-1 flex-col justify-between bg-[#F3F4F6]">
-      {/* Sticky Native-Style Top Bar */}
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-slate-200/70 bg-white/85 px-4 py-3 backdrop-blur-md">
-        <Link
-          href="/"
-          onClick={() => {
-            recognitionAbortedRef.current = true;
-            stopSpeaking();
-            recognitionRef.current?.abort();
-          }}
-          aria-label="Back to home"
-          className="inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[rgba(15,23,42,0.08)] bg-white px-3.5 text-[16px] font-semibold text-[#0F172A] shadow-xs transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m15 18-6-6 6-6" />
-          </svg>
-          <span>Back</span>
-        </Link>
-
-        <div
-          role="group"
-          aria-label="Choose language"
-          className="inline-flex flex-wrap rounded-full border border-[rgba(15,23,42,0.08)] bg-[#F3F4F6] p-1"
-        >
-          {LANGUAGE_LABELS.map((item) => {
-            const active = language === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  unlockSpeechSynthesis();
-                  setLanguage(item.id);
-                  setStoredLanguage(item.id);
-                }}
-                className={`min-h-[38px] rounded-full px-3 text-[14px] font-semibold transition-all duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
-                  active
-                    ? "bg-[#1D4ED8] text-white shadow-xs"
-                    : "bg-transparent text-[#475569] hover:text-[#0F172A]"
-                }`}
+    <main className="flex flex-1 flex-col justify-between overflow-x-hidden bg-[#FFF8EC]">
+      {/* Teal Header */}
+      <header className="sticky top-0 z-10 rounded-b-[24px] bg-[#0F5C5A] px-3 py-3 text-[#FFF8EC] shadow-sm">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <Link
+              href="/"
+              onClick={() => {
+                recognitionAbortedRef.current = true;
+                stopSpeaking();
+                recognitionRef.current?.abort();
+              }}
+              aria-label={copy.back}
+              className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-white/15 px-2.5 text-[15px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97]"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
               >
-                {item.label}
-              </button>
-            );
-          })}
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              <span>{copy.back}</span>
+            </Link>
+            <Logo className="h-8 w-8 shrink-0 rounded-lg border border-[#FFF7E8]/25" />
+          </div>
+
+          <div
+            role="group"
+            aria-label="Choose language"
+            className="inline-flex shrink-0 rounded-full bg-[#14231F]/25 p-1"
+          >
+            {LANGUAGE_LABELS.map((item) => {
+              const active = language === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    unlockSpeechSynthesis();
+                    setLanguage(item.id);
+                    setStoredLanguage(item.id);
+                  }}
+                  className={`min-h-[34px] rounded-full px-2.5 text-[13px] font-bold transition-all duration-150 ${
+                    active
+                      ? "bg-[#F2A93B] text-[#14231F]"
+                      : "text-[#FFF8EC]/90 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </header>
 
-      {/* Center Stage */}
-      <section className="flex flex-1 flex-col justify-center gap-5 px-5 py-6">
+      {/* Center Stage (mic placed higher) */}
+      <section className="flex flex-1 flex-col justify-start gap-4 px-4 pt-5 pb-4">
         {/* Error Card */}
         {errorMsg && (
           <div
             role="alert"
-            className="animate-fade-slide-up rounded-3xl border border-[#FDE68A] border-l-4 border-l-[#B45309] bg-[#FFFBEB] p-5 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]"
+            className="animate-fade-slide-up rounded-3xl border border-[#F2A93B] border-l-4 border-l-[#F2A93B] bg-white p-5 shadow-sm"
           >
-            <p className="text-[19px] font-semibold text-[#0F172A]">
+            <p className="text-[19px] font-semibold text-[#14231F]">
               {errorMsg}
             </p>
             <button
               type="button"
               onClick={handleRetry}
-              className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-2xl border border-[#B45309] bg-white px-5 text-[18px] font-bold text-[#B45309] transition-all duration-150 active:scale-[0.97]"
+              className="mt-4 flex min-h-[54px] w-full items-center justify-center rounded-2xl bg-[#F2A93B] px-5 text-[18px] font-bold text-[#14231F] transition-all duration-150 active:scale-[0.97]"
             >
-              Retry / फिर से कोशिश करें
+              {copy.retry}
             </button>
           </div>
         )}
 
         {/* Animated Shimmer Loading State */}
         {isLoading && (
-          <div className="animate-fade-slide-up rounded-3xl border border-[rgba(15,23,42,0.07)] bg-white p-7 text-center shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]">
-            <div className="mx-auto mb-5 flex h-9 items-center justify-center gap-1.5">
-              <span className="animate-wave-bar-1 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
-              <span className="animate-wave-bar-2 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
-              <span className="animate-wave-bar-3 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
-              <span className="animate-wave-bar-4 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
-              <span className="animate-wave-bar-5 h-7 w-1.5 rounded-full bg-[#1D4ED8]" />
+          <div className="animate-fade-slide-up rounded-3xl border border-[#0F5C5A]/15 bg-white p-7 text-center shadow-sm">
+            <div className="mx-auto mb-4 flex h-9 items-center justify-center gap-1.5">
+              <span className="animate-wave-bar-1 h-7 w-1.5 rounded-full bg-[#0F5C5A]" />
+              <span className="animate-wave-bar-2 h-7 w-1.5 rounded-full bg-[#0F5C5A]" />
+              <span className="animate-wave-bar-3 h-7 w-1.5 rounded-full bg-[#0F5C5A]" />
+              <span className="animate-wave-bar-4 h-7 w-1.5 rounded-full bg-[#0F5C5A]" />
+              <span className="animate-wave-bar-5 h-7 w-1.5 rounded-full bg-[#0F5C5A]" />
             </div>
-            <p className="text-[22px] font-bold text-[#0F172A]">
-              Checking message...
+            <p className="text-[22px] font-bold text-[#14231F]">
+              {copy.checkingTitle}
             </p>
-            <p className="mt-1 text-[18px] font-medium text-[#475569]">
-              जाँच हो रही है... कृपया एक पल रुकें
+            <p className="mt-1 text-[17px] font-medium text-[#14231F]/70">
+              {copy.checkingSub}
             </p>
-            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
-              <div className="animate-shimmer-bar h-full w-1/2 rounded-full bg-[#1D4ED8]" />
+            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#FFF8EC]">
+              <div className="animate-shimmer-bar h-full w-1/2 rounded-full bg-[#F2A93B]" />
             </div>
           </div>
         )}
@@ -557,15 +674,17 @@ export default function CheckPage() {
         {/* Verdict / Emergency Card */}
         {result && verdictStyle && !isLoading && (
           <div
-            className={`animate-fade-slide-up rounded-3xl ${verdictStyle.cardBorder} ${verdictStyle.accentBorder} ${verdictStyle.cardBg} p-5 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]`}
+            className={`animate-fade-slide-up rounded-3xl ${verdictStyle.cardBorder} ${verdictStyle.accentBorder} ${verdictStyle.cardBg} p-5 shadow-[0_2px_8px_rgba(20,35,31,0.06),0_12px_28px_rgba(20,35,31,0.08)]`}
           >
             <div className="flex items-center justify-between gap-2">
               <div
                 className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[13px] font-bold tracking-wide ${verdictStyle.badgeBorder} ${verdictStyle.badgeBg} ${verdictStyle.badgeText}`}
               >
                 <span>
-                  {language === "hi"
+                  {copyKey === "hi"
                     ? verdictStyle.titleHi
+                    : copyKey === "hinglish"
+                    ? verdictStyle.titleHinglish
                     : verdictStyle.titleEn}
                 </span>
               </div>
@@ -575,38 +694,38 @@ export default function CheckPage() {
                   aria-label="Speaking aloud"
                   className="flex h-5 items-center gap-1"
                 >
-                  <span className="animate-wave-bar-1 h-4 w-1 rounded-full bg-[#1D4ED8]" />
-                  <span className="animate-wave-bar-2 h-4 w-1 rounded-full bg-[#1D4ED8]" />
-                  <span className="animate-wave-bar-3 h-4 w-1 rounded-full bg-[#1D4ED8]" />
-                  <span className="animate-wave-bar-4 h-4 w-1 rounded-full bg-[#1D4ED8]" />
-                  <span className="animate-wave-bar-5 h-4 w-1 rounded-full bg-[#1D4ED8]" />
+                  <span className="animate-wave-bar-1 h-4 w-1 rounded-full bg-[#0F5C5A]" />
+                  <span className="animate-wave-bar-2 h-4 w-1 rounded-full bg-[#0F5C5A]" />
+                  <span className="animate-wave-bar-3 h-4 w-1 rounded-full bg-[#0F5C5A]" />
+                  <span className="animate-wave-bar-4 h-4 w-1 rounded-full bg-[#0F5C5A]" />
+                  <span className="animate-wave-bar-5 h-4 w-1 rounded-full bg-[#0F5C5A]" />
                 </div>
               )}
             </div>
 
-            <p className="mt-4 text-[22px] font-bold leading-snug text-[#0F172A]">
+            <p className="mt-4 text-[22px] font-bold leading-snug text-[#14231F]">
               {result.reason}
             </p>
 
-            <div className="mt-4 rounded-2xl border border-[rgba(15,23,42,0.06)] bg-[#F3F4F6] p-4">
-              <p className="text-[13px] font-bold uppercase tracking-wide text-[#475569]">
-                Next Step / अगला कदम
+            <div className="mt-4 rounded-2xl border border-[#0F5C5A]/15 bg-[#FFF8EC] p-4">
+              <p className="text-[13px] font-bold uppercase tracking-wide text-[#0F5C5A]">
+                {copy.nextStepLabel}
               </p>
-              <p className="mt-1 text-[19px] font-semibold text-[#0F172A]">
+              <p className="mt-1 text-[19px] font-semibold text-[#14231F]">
                 {result.nextStep}
               </p>
             </div>
 
             {result.followUpQuestion && (
-              <div className="mt-4 rounded-2xl border border-[#BFDBFE] bg-[#EFF6FF] p-4">
-                <p className="text-[13px] font-bold uppercase tracking-wide text-[#1D4ED8]">
-                  Question ({followUpCount}/2)
+              <div className="mt-4 rounded-2xl border border-[#0F5C5A]/20 bg-[#0F5C5A]/5 p-4">
+                <p className="text-[13px] font-bold uppercase tracking-wide text-[#0F5C5A]">
+                  ({followUpCount}/2)
                 </p>
-                <p className="mt-1 text-[20px] font-bold text-[#0F172A]">
+                <p className="mt-1 text-[20px] font-bold text-[#14231F]">
                   {result.followUpQuestion}
                 </p>
-                <p className="mt-1 text-[16px] text-[#475569]">
-                  Tap the mic below to answer / बोलकर जवाब दें
+                <p className="mt-1 text-[16px] text-[#14231F]/75">
+                  {copy.answerPrompt}
                 </p>
               </div>
             )}
@@ -616,28 +735,15 @@ export default function CheckPage() {
               <div className="mt-5 flex flex-col gap-3">
                 <a
                   href="tel:1930"
-                  className="flex min-h-[68px] w-full items-center justify-center gap-3 rounded-2xl bg-[#B91C1C] px-5 text-center text-[21px] font-bold text-white shadow-sm transition-all duration-150 active:scale-[0.97]"
+                  className="flex min-h-[64px] w-full items-center justify-center gap-3 rounded-2xl bg-[#B3261E] px-5 text-center text-[21px] font-bold text-white shadow-sm transition-all duration-150 active:scale-[0.97]"
                 >
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                  <span>Call 1930</span>
+                  <span>{copy.call1930}</span>
                 </a>
                 <Link
                   href="/emergency"
-                  className="flex min-h-[60px] w-full items-center justify-center rounded-2xl border-2 border-[#B91C1C] bg-white px-5 text-center text-[19px] font-bold text-[#B91C1C] transition-all duration-150 active:scale-[0.97]"
+                  className="flex min-h-[56px] w-full items-center justify-center rounded-2xl border-2 border-[#B3261E] bg-white px-5 text-center text-[18px] font-bold text-[#B3261E] transition-all duration-150 active:scale-[0.97]"
                 >
-                  Open Emergency Guide
+                  {copy.openEmergency}
                 </Link>
               </div>
             )}
@@ -653,62 +759,42 @@ export default function CheckPage() {
                     : result.spokenReply;
                   playSpokenReply(text, language);
                 }}
-                className="flex min-h-[58px] w-full items-center justify-center gap-2.5 rounded-2xl border border-[rgba(15,23,42,0.12)] bg-white px-5 text-[18px] font-bold text-[#0F172A] transition-all duration-150 active:scale-[0.97]"
+                className="flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-2xl border-2 border-[#0F5C5A] bg-white px-5 text-[18px] font-bold text-[#0F5C5A] transition-all duration-150 active:scale-[0.97]"
               >
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                </svg>
-                <span>
-                  {isSpeaking
-                    ? "Speaking... / सुन रहे हैं"
-                    : "Listen Again / फिर से सुनें"}
-                </span>
+                <span>{isSpeaking ? copy.speaking : copy.listenAgain}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleReset}
-                className="flex min-h-[58px] w-full items-center justify-center rounded-2xl bg-[#0F172A] px-5 text-[18px] font-bold text-white transition-all duration-150 active:scale-[0.97]"
+                className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-[#0F5C5A] px-5 text-[18px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97]"
               >
-                Check Another / नया जाँचें
+                {copy.checkAnother}
               </button>
             </div>
           </div>
         )}
 
-        {/* Elevated White Voice Stage Card */}
+        {/* Elevated Voice Stage Card with 160px Mic */}
         {(!result || result.followUpQuestion !== null) && !isLoading && (
-          <div className="animate-fade-slide-up flex flex-col items-center gap-5 rounded-3xl border border-[rgba(15,23,42,0.07)] bg-white p-6 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_12px_28px_rgba(15,23,42,0.06)]">
-            {/* Circular Tactile Mic Button */}
-            <div className="flex flex-col items-center pt-2">
+          <div className="animate-fade-slide-up flex flex-col items-center gap-4 rounded-3xl border border-[#0F5C5A]/15 bg-white p-5 shadow-[0_2px_8px_rgba(20,35,31,0.05),0_12px_28px_rgba(20,35,31,0.07)]">
+            <div className="flex flex-col items-center pt-1">
               <div className="relative flex items-center justify-center">
                 {!isListening && (
                   <span
                     aria-hidden="true"
-                    className="animate-mic-breathe pointer-events-none absolute h-[142px] w-[142px] rounded-full bg-[#15803D]"
+                    className="animate-mic-breathe pointer-events-none absolute h-[178px] w-[178px] rounded-full bg-[#F2A93B]"
                   />
                 )}
                 {isListening && (
                   <>
                     <span
                       aria-hidden="true"
-                      className="animate-mic-ripple pointer-events-none absolute h-[124px] w-[124px] rounded-full border-2 border-[#B91C1C]"
+                      className="animate-mic-ripple pointer-events-none absolute h-[160px] w-[160px] rounded-full border-2 border-[#B3261E]"
                     />
                     <span
                       aria-hidden="true"
-                      className="animate-mic-ripple-delayed pointer-events-none absolute h-[124px] w-[124px] rounded-full border-2 border-[#B91C1C]"
+                      className="animate-mic-ripple-delayed pointer-events-none absolute h-[160px] w-[160px] rounded-full border-2 border-[#B3261E]"
                     />
                   </>
                 )}
@@ -717,19 +803,17 @@ export default function CheckPage() {
                   type="button"
                   onClick={handleMicToggle}
                   aria-pressed={isListening}
-                  aria-label={
-                    isListening ? "Tap to Stop listening" : "Tap to Speak"
-                  }
-                  className={`relative z-10 flex h-[124px] w-[124px] items-center justify-center rounded-full border-4 shadow-md transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] ${
+                  aria-label={isListening ? copy.tapToStop : copy.tapToSpeak}
+                  className={`relative z-10 flex h-[160px] w-[160px] items-center justify-center rounded-full border-4 shadow-lg transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F5C5A] ${
                     isListening
-                      ? "border-[#991B1B] bg-[#B91C1C] text-white"
-                      : "border-[#166534] bg-[#15803D] text-white"
+                      ? "border-[#7F1D1D] bg-[#B3261E] text-white"
+                      : "border-[#0F5C5A] bg-[#F2A93B] text-[#14231F]"
                   }`}
                 >
                   {isListening ? (
                     <svg
-                      width="38"
-                      height="38"
+                      width="48"
+                      height="48"
                       viewBox="0 0 24 24"
                       fill="currentColor"
                       aria-hidden="true"
@@ -738,12 +822,12 @@ export default function CheckPage() {
                     </svg>
                   ) : (
                     <svg
-                      width="42"
-                      height="42"
+                      width="56"
+                      height="56"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2"
+                      strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
@@ -756,7 +840,6 @@ export default function CheckPage() {
                 </button>
               </div>
 
-              {/* 5-bar Live Audio Equalizer Waveform */}
               {(isListening || isSpeaking) && (
                 <div
                   aria-hidden="true"
@@ -764,69 +847,79 @@ export default function CheckPage() {
                 >
                   <span
                     className={`animate-wave-bar-1 h-6 w-1.5 rounded-full ${
-                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                      isListening ? "bg-[#B3261E]" : "bg-[#0F5C5A]"
                     }`}
                   />
                   <span
                     className={`animate-wave-bar-2 h-6 w-1.5 rounded-full ${
-                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                      isListening ? "bg-[#B3261E]" : "bg-[#0F5C5A]"
                     }`}
                   />
                   <span
                     className={`animate-wave-bar-3 h-6 w-1.5 rounded-full ${
-                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                      isListening ? "bg-[#B3261E]" : "bg-[#0F5C5A]"
                     }`}
                   />
                   <span
                     className={`animate-wave-bar-4 h-6 w-1.5 rounded-full ${
-                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                      isListening ? "bg-[#B3261E]" : "bg-[#0F5C5A]"
                     }`}
                   />
                   <span
                     className={`animate-wave-bar-5 h-6 w-1.5 rounded-full ${
-                      isListening ? "bg-[#B91C1C]" : "bg-[#1D4ED8]"
+                      isListening ? "bg-[#B3261E]" : "bg-[#0F5C5A]"
                     }`}
                   />
                 </div>
               )}
 
-              <div className="mt-4 text-center">
-                <p className="text-[21px] font-bold text-[#0F172A]">
-                  {isListening
-                    ? "Tap to Stop"
-                    : result?.followUpQuestion
-                    ? "Tap to Answer"
-                    : "Tap to Speak"}
-                </p>
-                <p className="text-[19px] font-medium text-[#475569]">
-                  {isListening
-                    ? "रोकने के लिए दबाएं"
-                    : result?.followUpQuestion
-                    ? "जवाब देने के लिए दबाएं"
-                    : "बोलने के लिए दबाएं"}
-                </p>
-              </div>
+              <p className="mt-3.5 text-center text-[22px] font-extrabold text-[#14231F]">
+                {isListening
+                  ? copy.tapToStop
+                  : result?.followUpQuestion
+                  ? copy.tapToAnswer
+                  : copy.tapToSpeak}
+              </p>
             </div>
 
             {transcript && (
-              <div className="w-full rounded-2xl border border-[rgba(15,23,42,0.07)] bg-[#F3F4F6] p-4">
-                <p className="text-[13px] font-bold uppercase tracking-wide text-[#475569]">
-                  You said / आपने कहा
+              <div className="w-full rounded-2xl border border-[#0F5C5A]/15 bg-[#FFF8EC] p-4">
+                <p className="text-[13px] font-bold uppercase tracking-wide text-[#0F5C5A]">
+                  {copy.youSaid}
                 </p>
-                <p className="mt-1 text-[19px] font-medium text-[#0F172A]">
+                <p className="mt-1 text-[19px] font-medium text-[#14231F]">
                   {transcript}
                 </p>
               </div>
             )}
 
-            {/* Secondary Outlined Upload Screenshot Button */}
+            {/* Three Example Sentences Below Mic */}
+            {!result && !transcript && (
+              <div className="w-full rounded-2xl bg-[#FFF8EC] p-3.5">
+                <p className="text-[14px] font-bold text-[#0F5C5A]">
+                  {copy.examplesHeading}
+                </p>
+                <ul className="mt-2 flex flex-col gap-1.5">
+                  {copy.examples.map((ex) => (
+                    <li
+                      key={ex}
+                      className="text-[16px] font-medium leading-snug text-[#14231F]"
+                    >
+                      {ex}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Upload Screenshot Button */}
             <input
               ref={fileInputRef}
               type="file"
               accept="image/*"
               onChange={handleImageSelect}
               className="sr-only"
-              aria-label="Upload screenshot or photo"
+              aria-label={copy.uploadScreenshot}
             />
             <button
               type="button"
@@ -834,7 +927,7 @@ export default function CheckPage() {
                 unlockSpeechSynthesis();
                 fileInputRef.current?.click();
               }}
-              className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl border border-[rgba(15,23,42,0.12)] bg-[#F3F4F6] px-5 text-center text-[18px] font-semibold text-[#0F172A] transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+              className="flex min-h-[56px] w-full items-center justify-center gap-2.5 rounded-2xl border-2 border-[#0F5C5A] bg-white px-4 text-center text-[18px] font-bold text-[#0F5C5A] transition-all duration-150 active:scale-[0.97]"
             >
               <svg
                 width="22"
@@ -846,30 +939,27 @@ export default function CheckPage() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
-                className="text-[#475569]"
               >
                 <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
                 <circle cx="12" cy="13" r="3" />
               </svg>
-              <span>Upload Screenshot / फोटो भेजें</span>
+              <span>{copy.uploadScreenshot}</span>
             </button>
           </div>
         )}
       </section>
 
-      {/* Fallback Text Input */}
+      {/* Fallback Text Input (min-w-0 + shrink-0 so Send never clips at 360px) */}
       <footer
         className={`border-t px-4 py-3 ${
           !micSupported || errorMsg
-            ? "border-[#1D4ED8] bg-[#EFF6FF]"
-            : "border-slate-200/70 bg-white/85 backdrop-blur-md"
+            ? "border-[#F2A93B] bg-[#FFF8EC]"
+            : "border-[#0F5C5A]/15 bg-white"
         }`}
       >
         {(!micSupported || errorMsg) && (
-          <p className="mb-2 text-[15px] font-bold text-[#1D4ED8]">
-            {language === "hi"
-              ? "माइक काम न करे तो यहाँ लिखकर जाँचें:"
-              : "Type or paste the message here to check:"}
+          <p className="mb-2 text-[15px] font-bold text-[#0F5C5A]">
+            {copy.fallbackLabel}
           </p>
         )}
         <form
@@ -878,23 +968,23 @@ export default function CheckPage() {
             unlockSpeechSynthesis();
             void submitCheck(textInput, imagePreview, imageMimeType);
           }}
-          className="flex items-center gap-2"
+          className="flex w-full items-center gap-2"
         >
           <input
             type="text"
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}
-            placeholder="Or type message here / यहाँ लिखें..."
-            aria-label="Type message or link to check"
-            className="min-h-[48px] flex-1 rounded-2xl border border-[#CBD5E1] bg-white px-4 text-[17px] text-[#0F172A] placeholder:text-[#64748B] focus:border-[#1D4ED8] focus:outline-none"
+            placeholder={copy.typePlaceholder}
+            aria-label={copy.typePlaceholder}
+            className="min-h-[48px] min-w-0 flex-1 rounded-2xl border border-[#0F5C5A]/30 bg-[#FFF8EC] px-3.5 text-[16px] text-[#14231F] placeholder:text-[#14231F]/50 focus:border-[#0F5C5A] focus:outline-none"
           />
           <button
             type="submit"
             disabled={isLoading || (!textInput.trim() && !imagePreview)}
-            aria-label="Send message"
-            className="flex h-[48px] min-w-[64px] items-center justify-center rounded-2xl bg-[#1D4ED8] px-4 text-[16px] font-semibold text-white transition-all duration-150 active:scale-[0.97] disabled:bg-[#CBD5E1] disabled:text-[#64748B]"
+            aria-label={copy.send}
+            className="h-[48px] shrink-0 rounded-2xl bg-[#0F5C5A] px-4 text-[16px] font-bold text-[#FFF8EC] transition-all duration-150 active:scale-[0.97] disabled:bg-[#0F5C5A]/30"
           >
-            Send
+            {copy.send}
           </button>
         </form>
       </footer>
