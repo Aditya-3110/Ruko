@@ -34,18 +34,18 @@ export default function HomePage() {
       {/* Primary Action Cards */}
       <nav
         aria-label="Main actions"
-        className="my-8 flex flex-1 flex-col justify-center gap-5"
+        className="my-6 flex flex-1 flex-col justify-center gap-4"
       >
         {/* Primary Green Card: Check a Message or Call */}
         <Link
           href="/check"
-          className="group flex w-full flex-col justify-between rounded-2xl border-2 border-[#15803D] bg-[#15803D] p-6 text-white transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
+          className="group flex w-full flex-col justify-between rounded-2xl border-2 border-[#15803D] bg-[#15803D] p-5 text-white transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
         >
           <div className="flex items-start justify-between gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white">
               <svg
-                width="26"
-                height="26"
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -63,14 +63,14 @@ export default function HomePage() {
             </span>
           </div>
 
-          <div className="mt-5">
-            <span className="block text-[24px] font-bold leading-snug">
+          <div className="mt-4">
+            <span className="block text-[22px] font-bold leading-snug">
               Check a Message or Call
             </span>
-            <span className="mt-1 block text-[22px] font-semibold leading-snug text-[#F0FDF4]">
+            <span className="mt-0.5 block text-[20px] font-semibold leading-snug text-[#F0FDF4]">
               मैसेज या कॉल जाँचें
             </span>
-            <span className="mt-2.5 block text-[17px] font-normal text-[#DCFCE7]">
+            <span className="mt-2 block text-[16px] font-normal text-[#DCFCE7]">
               Speak or send a screenshot before you reply
             </span>
           </div>
@@ -79,13 +79,13 @@ export default function HomePage() {
         {/* Emergency Red Card: I Got Scammed */}
         <Link
           href="/emergency"
-          className="group flex w-full flex-col justify-between rounded-2xl border-2 border-[#FECACA] bg-[#FEF2F2] p-6 text-[#0F172A] transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
+          className="group flex w-full flex-col justify-between rounded-2xl border-2 border-[#FECACA] bg-[#FEF2F2] p-5 text-[#0F172A] transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
         >
           <div className="flex items-start justify-between gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#FECACA] bg-white text-[#B91C1C]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#FECACA] bg-white text-[#B91C1C]">
               <svg
-                width="24"
-                height="24"
+                width="22"
+                height="22"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -102,15 +102,57 @@ export default function HomePage() {
             </span>
           </div>
 
-          <div className="mt-5">
-            <span className="block text-[24px] font-bold leading-snug text-[#B91C1C]">
+          <div className="mt-4">
+            <span className="block text-[22px] font-bold leading-snug text-[#B91C1C]">
               I Got Scammed
             </span>
-            <span className="mt-1 block text-[22px] font-semibold leading-snug text-[#7F1D1D]">
+            <span className="mt-0.5 block text-[20px] font-semibold leading-snug text-[#7F1D1D]">
               मेरे साथ फ्रॉड हुआ
             </span>
-            <span className="mt-2.5 block text-[17px] font-medium text-[#475569]">
+            <span className="mt-2 block text-[16px] font-medium text-[#475569]">
               Call 1930 &amp; report fast
+            </span>
+          </div>
+        </Link>
+
+        {/* Practice Amber Card: Scam Call Drill */}
+        <Link
+          href="/drill"
+          className="group flex w-full flex-col justify-between rounded-2xl border-2 border-[#FDE68A] bg-[#FFFBEB] p-5 text-[#0F172A] transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8]"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#FDE68A] bg-white text-[#B45309]">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg>
+            </div>
+            <span className="rounded-full border border-[#FDE68A] bg-white px-3 py-1 text-sm font-bold tracking-wide text-[#B45309]">
+              PRACTICE
+            </span>
+          </div>
+
+          <div className="mt-4">
+            <span className="block text-[22px] font-bold leading-snug text-[#92400E]">
+              Practice Scam Call
+            </span>
+            <span className="mt-0.5 block text-[20px] font-semibold leading-snug text-[#78350F]">
+              नकली कॉल से बचने का अभ्यास
+            </span>
+            <span className="mt-2 block text-[16px] font-medium text-[#475569]">
+              Practise saying NO to a fake caller
             </span>
           </div>
         </Link>
