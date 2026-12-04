@@ -18,35 +18,50 @@ export default function HomePage() {
 
       <nav
         aria-label="Main actions"
-        className="my-8 flex flex-1 flex-col justify-center gap-6"
+        className="my-6 flex flex-1 flex-col justify-center gap-4"
       >
         <Link
           href="/check"
-          className="flex min-h-[168px] w-full flex-col items-center justify-center rounded-3xl border-4 border-emerald-950 bg-emerald-700 px-6 py-7 text-center text-white shadow-lg transition-transform active:scale-[0.98] hover:bg-emerald-800 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
+          className="flex min-h-[128px] w-full flex-col items-center justify-center rounded-3xl border-4 border-emerald-950 bg-emerald-700 px-6 py-5 text-center text-white shadow-lg transition-transform active:scale-[0.98] hover:bg-emerald-800 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
         >
-          <span className="mb-2 text-4xl" aria-hidden="true">
+          <span className="mb-1 text-3xl" aria-hidden="true">
             🛡️
           </span>
           <span className="text-2xl font-extrabold leading-snug">
             Check a Message or Call
           </span>
-          <span className="mt-1 text-2xl font-bold leading-snug text-emerald-50">
+          <span className="mt-1 text-xl font-bold leading-snug text-emerald-50">
             मैसेज या कॉल जाँचें
           </span>
         </Link>
 
         <Link
           href="/emergency"
-          className="flex min-h-[168px] w-full flex-col items-center justify-center rounded-3xl border-4 border-red-950 bg-red-700 px-6 py-7 text-center text-white shadow-lg transition-transform active:scale-[0.98] hover:bg-red-800 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
+          className="flex min-h-[128px] w-full flex-col items-center justify-center rounded-3xl border-4 border-red-950 bg-red-700 px-6 py-5 text-center text-white shadow-lg transition-transform active:scale-[0.98] hover:bg-red-800 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
         >
-          <span className="mb-2 text-4xl" aria-hidden="true">
+          <span className="mb-1 text-3xl" aria-hidden="true">
             🚨
           </span>
           <span className="text-2xl font-extrabold leading-snug">
             I Got Scammed
           </span>
-          <span className="mt-1 text-2xl font-bold leading-snug text-red-50">
+          <span className="mt-1 text-xl font-bold leading-snug text-red-50">
             मेरे साथ फ्रॉड हुआ
+          </span>
+        </Link>
+
+        <Link
+          href="/drill"
+          className="flex min-h-[128px] w-full flex-col items-center justify-center rounded-3xl border-4 border-amber-950 bg-amber-400 px-6 py-5 text-center text-slate-950 shadow-lg transition-transform active:scale-[0.98] hover:bg-amber-300 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
+        >
+          <span className="mb-1 text-3xl" aria-hidden="true">
+            📞
+          </span>
+          <span className="text-2xl font-extrabold leading-snug">
+            Practice Scam Call
+          </span>
+          <span className="mt-1 text-xl font-bold leading-snug text-slate-900">
+            नकली कॉल से बचने का अभ्यास
           </span>
         </Link>
       </nav>
