@@ -1,4 +1,4 @@
-export type Language = "hi" | "en" | "hinglish";
+export type Language = "hi" | "en" | "hinglish" | "mr";
 
 export type Verdict = "scam" | "safe" | "not_sure" | "need_help" | "emergency";
 

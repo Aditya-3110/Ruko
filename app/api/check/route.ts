@@ -19,6 +19,9 @@ const VALID_VERDICTS: Verdict[] = [
 ];
 
 function languageInstruction(language: Language): string {
+  if (language === "mr") {
+    return "Marathi (Devanagari script, simple everyday words, warm and respectful 'तुम्ही' tone)";
+  }
   if (language === "hi") {
     return "Hindi (Devanagari script, simple everyday words, warm and respectful 'आप' tone)";
   }
@@ -54,7 +57,9 @@ DECISION RULES:
 3. Conservative "safe": Return "safe" ONLY when the message/call/link is clearly legitimate and safe. If there is any doubt, return "not_sure".
 4. Never judge the person—judge only the message, call, or link. If the user is asking for help (e.g., "My account is blocked, what do I do?"), return "need_help" with calm official guidance, NOT "scam".
 5. Emergency: If the user says they already sent money, lost money, or shared an OTP/PIN with someone suspicious, IMMEDIATELY return verdict "emergency", followUpQuestion null, and spokenReply "${
-    language === "hi"
+    language === "mr"
+      ? "लगेच 1930 आणि तुमच्या बँकेला कॉल करा. अजिबात उशीर करू नका."
+      : language === "hi"
       ? "तुरंत 1930 और अपने बैंक को कॉल करें। बिल्कुल देर न करें।"
       : language === "hinglish"
       ? "Abhi turant 1930 aur apne bank ko call karein. Bilkul der na karein."
@@ -81,7 +86,9 @@ export async function POST(req: NextRequest) {
     const transcript = (body.transcript ?? "").trim();
     const history = Array.isArray(body.history) ? body.history : [];
     const language: Language =
-      body.language === "hi" || body.language === "hinglish"
+      body.language === "hi" ||
+      body.language === "hinglish" ||
+      body.language === "mr"
         ? body.language
         : "en";
     const followUpCount =

@@ -25,8 +25,9 @@ const LOST_MONEY_PATTERNS: RegExp[] = [
   /\bi\s+got\s+scammed\b/i,
   /\bpaise\s+(bhej\s+diye|de\s+diye|kat\s+gaye|chale\s+gaye|loot\s+gaye)\b/i,
   /\bpaisa\s+(bhej\s+diya|kat\s+gaya|chala\s+gaya)\b/i,
-  /पैसे\s*(भेज\s*दिए|दे\s*दिए|कट\s*गए|चले\s*गए)/,
+  /पैसे\s*(भेज\s*दिए|दे\s*दिए|कट\s*गए|चले\s*गए|पाठवले|गेले|कापले)/,
   /मेरे\s*साथ\s*फ्रॉड\s*हो\s*गया/,
+  /माझी\s*फसवणूक\s*झाली/,
 ];
 
 function matchesLostMoneyEmergency(text: string): boolean {
@@ -34,6 +35,16 @@ function matchesLostMoneyEmergency(text: string): boolean {
 }
 
 function getEmergencyWarning(language: Language): CheckResponse {
+  if (language === "mr") {
+    return {
+      verdict: "emergency",
+      reason: "तुम्ही सांगितले की पैसे आधीच पाठवले गेले आहेत किंवा कापले गेले आहेत.",
+      nextStep: "आत्ताच 1930 आणि तुमच्या बँकेला कॉल करा.",
+      followUpQuestion: null,
+      spokenReply:
+        "लगेच 1930 आणि तुमच्या बँकेला कॉल करा. अजिबात उशीर करू नका.",
+    };
+  }
   if (language === "hi") {
     return {
       verdict: "emergency",
@@ -63,6 +74,9 @@ function getEmergencyWarning(language: Language): CheckResponse {
 }
 
 function getCalmErrorSpeech(language: Language): string {
+  if (language === "mr") {
+    return "माफ करा, काहीतरी तांत्रिक अडचण आली. कृपया पुन्हा प्रयत्न करा.";
+  }
   if (language === "hi") {
     return "माफ़ कीजिए, कुछ समस्या आ गई। कृपया फिर से कोशिश करें।";
   }
@@ -73,6 +87,9 @@ function getCalmErrorSpeech(language: Language): string {
 }
 
 function getMicErrorSpeech(language: Language): string {
+  if (language === "mr") {
+    return "माइक सुरू होऊ शकला नाही. तुम्ही खाली लिहून किंवा फोटो पाठवून तपासू शकता.";
+  }
   if (language === "hi") {
     return "माइक काम नहीं कर रहा है। आप नीचे लिखकर या फोटो भेजकर जाँच सकते हैं।";
   }
@@ -151,6 +168,7 @@ const LANGUAGE_LABELS: Array<{ id: Language; label: string }> = [
   { id: "hi", label: "हिंदी" },
   { id: "en", label: "English" },
   { id: "hinglish", label: "Hinglish" },
+  { id: "mr", label: "मराठी" },
 ];
 
 export default function CheckPage() {
@@ -408,7 +426,7 @@ export default function CheckPage() {
         <div
           role="group"
           aria-label="Choose language"
-          className="inline-flex rounded-full border border-[#E2E8F0] bg-white p-1"
+          className="inline-flex flex-wrap rounded-full border border-[#E2E8F0] bg-white p-1"
         >
           {LANGUAGE_LABELS.map((item) => {
             const active = language === item.id;
@@ -420,7 +438,7 @@ export default function CheckPage() {
                   unlockSpeechSynthesis();
                   setLanguage(item.id);
                 }}
-                className={`min-h-[38px] rounded-full px-3 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
+                className={`min-h-[38px] rounded-full px-2.5 text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
                   active
                     ? "bg-[#1D4ED8] text-white"
                     : "bg-transparent text-[#475569] hover:text-[#0F172A]"

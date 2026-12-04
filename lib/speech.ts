@@ -6,8 +6,10 @@ let cachedVoices: SpeechSynthesisVoice[] = [];
 let voicesListenerAttached = false;
 let audioUnlocked = false;
 
-export function getSpeechLocale(language: Language): "hi-IN" | "en-IN" {
-  return language === "en" ? "en-IN" : "hi-IN";
+export function getSpeechLocale(language: Language): "hi-IN" | "en-IN" | "mr-IN" {
+  if (language === "en") return "en-IN";
+  if (language === "mr") return "mr-IN";
+  return "hi-IN";
 }
 
 function refreshVoices(): SpeechSynthesisVoice[] {
@@ -57,7 +59,9 @@ export function unlockSpeechSynthesis(): void {
   }
 }
 
-function selectVoice(locale: "hi-IN" | "en-IN"): SpeechSynthesisVoice | null {
+function selectVoice(
+  locale: "hi-IN" | "en-IN" | "mr-IN"
+): SpeechSynthesisVoice | null {
   const voices = refreshVoices();
   if (voices.length === 0) return null;
 

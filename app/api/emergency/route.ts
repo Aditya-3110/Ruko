@@ -21,6 +21,9 @@ function cleanField(value: unknown, fallback: string): string {
 }
 
 function languageInstruction(language: Language): string {
+  if (language === "mr") {
+    return "Marathi (Devanagari script, simple everyday words, calm and respectful 'तुम्ही' tone)";
+  }
   if (language === "hi") {
     return "Hindi (Devanagari script, simple everyday words, calm and respectful 'आप' tone)";
   }
@@ -64,7 +67,9 @@ function buildSafeFallback(
   details: EmergencyDetails
 ): EmergencyResponse {
   const notKnown =
-    language === "hi"
+    language === "mr"
+      ? "माहिती दिलेली नाही"
+      : language === "hi"
       ? "जानकारी नहीं दी गई"
       : language === "hinglish"
       ? "Jankari nahi di gayi"
@@ -74,6 +79,31 @@ function buildSafeFallback(
   const amount = sanitizeSafeDetail(details.amountSent, notKnown);
   const method = sanitizeSafeDetail(details.paymentMethod, notKnown);
   const claim = sanitizeSafeDetail(details.callerClaim, notKnown);
+
+  if (language === "mr") {
+    const factsSummary = [
+      `• कधी घडले: ${when}`,
+      `• अंदाजे रक्कम: ${amount}`,
+      `• पेमेंटची पद्धत: ${method}`,
+      `• कॉल करणाऱ्याचा दावा: ${claim}`,
+    ].join("\n");
+
+    const nextSteps = [
+      "आत्ताच 1930 वर कॉल करून तक्रार नोंदवा आणि पेमेंट थांबवण्याची विनंती करा.",
+      "तुमच्या बँकेच्या अधिकृत नंबरवर (कार्डच्या मागे किंवा पासबुकवर असलेला नंबर) कॉल करून खाते/कार्ड/UPI ब्लॉक करा.",
+      "cybercrime.gov.in वर तक्रार नोंदवा आणि SMS किंवा स्क्रीनशॉट जपून ठेवा.",
+    ];
+
+    return {
+      summaryTitle: "तक्रारीचा सारांश",
+      factsSummary,
+      nextSteps,
+      spokenSummary:
+        "घाबरू नका, तुम्ही योग्य वेळी पाऊल उचलले आहे. कृपया आत्ताच 1930 वर कॉल करा आणि तुमच्या बँकेच्या अधिकृत नंबरवर बोलून पेमेंट थांबवा. cybercrime.gov.in वरही तक्रार नोंदवा. कधीही कोणालाही तुमचा ओटीपी, पिन, सीवीवी, पासवर्ड किंवा पूर्ण कार्ड नंबर सांगू नका.",
+      whatsappText: `मदत हवी आहे — आत्ताच एक संशयास्पद फसवणूक झाली आहे:\n${factsSummary}\n\nपुढील पावले:\n1. आत्ताच 1930 वर कॉल करा\n2. बँकेच्या अधिकृत नंबरवर कॉल करून पेमेंट/कार्ड ब्लॉक करा\n3. cybercrime.gov.in वर तक्रार नोंदवा\n(कोणालाही OTP, PIN किंवा पासवर्ड सांगू नका.)`,
+      usedFallback: true,
+    };
+  }
 
   if (language === "hi") {
     const factsSummary = [
@@ -189,13 +219,17 @@ export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as Partial<EmergencyRequest>;
     language =
-      body.language === "hi" || body.language === "hinglish"
+      body.language === "hi" ||
+      body.language === "hinglish" ||
+      body.language === "mr"
         ? body.language
         : "en";
 
     const rawDetails = body.details ?? ({} as Partial<EmergencyDetails>);
     const notProvided =
-      language === "hi"
+      language === "mr"
+        ? "माहिती दिलेली नाही"
+        : language === "hi"
         ? "नहीं बताया"
         : language === "hinglish"
         ? "Nahi bataya"

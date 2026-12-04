@@ -37,6 +37,16 @@ export function isTextSafe(text: string | null | undefined): boolean {
 }
 
 function getSafeFallback(language: Language): CheckResponse {
+  if (language === "mr") {
+    return {
+      verdict: "need_help",
+      reason: "सुरक्षिततेसाठी आम्ही हा संदेश पुढे दाखवत नाही आहोत.",
+      nextStep: "कोणालाही OTP किंवा PIN देऊ नका आणि 1930 वर कॉल करा.",
+      followUpQuestion: null,
+      spokenReply:
+        "कृपया सावध राहा. कधीही कोणालाही तुमचा ओटीपी, पिन किंवा बँकेची माहिती देऊ नका. मदतीसाठी 1930 वर कॉल करा किंवा तुमच्या बँकेच्या अधिकृत नंबरवर बोला.",
+    };
+  }
   if (language === "hi") {
     return {
       verdict: "need_help",
