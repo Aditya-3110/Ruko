@@ -481,7 +481,14 @@ export default function CheckPage() {
         if (errorCode === "aborted") {
           return;
         }
-        const micErr = getMicErrorSpeech(language);
+        const micErr =
+          errorCode === "no-speech"
+            ? language === "hi"
+              ? "कोई आवाज़ नहीं सुनाई दी। फिर से माइक दबाएँ और बोलें।"
+              : language === "hinglish"
+              ? "Koi aawaz nahi sunai di. Fir se mic dabayein aur bolein."
+              : "Did not hear anything. Tap the mic and speak clearly."
+            : getMicErrorSpeech(language);
         setErrorMsg(micErr);
         playSpokenReply(micErr, language);
       },

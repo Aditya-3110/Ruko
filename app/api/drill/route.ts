@@ -6,7 +6,7 @@ import { isTextSafe } from "@/lib/safety";
 import type { Language } from "@/lib/types";
 
 const GEMINI_API_URL =
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
 
 function languageInstruction(language: Language): string {
   if (language === "hi") {

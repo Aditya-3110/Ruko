@@ -7,10 +7,10 @@ import type {
   EmergencyResponse,
 } from "@/app/emergency/types";
 
-const GEMINI_PRIMARY_MODEL = "gemini-2.5-flash";
-const GEMINI_FALLBACK_MODEL = "gemini-2.5-flash-lite";
+const GEMINI_PRIMARY_MODEL = "gemini-3.5-flash";
+const GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
 const PRIMARY_TIMEOUT_MS = 5000;
-const FALLBACK_TIMEOUT_MS = 3000;
+const FALLBACK_TIMEOUT_MS = 4000;
 
 function getGeminiUrl(model: string): string {
   return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -312,7 +312,6 @@ export async function POST(req: NextRequest) {
           ],
         },
         temperature: 0.2,
-        thinkingConfig: { thinkingBudget: 0 },
       },
     };
 
